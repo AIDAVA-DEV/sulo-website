@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SULO — Simplified Upper Level Ontology</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: #080C1A;
+      color: #E4EAF5;
+      font-family: 'Space Grotesk', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #080C1A; }
+    ::-webkit-scrollbar-thumb { background: #1E2D4A; border-radius: 3px; }
+    textarea { font-family: inherit; }
+    button { font-family: inherit; }
+    pre { font-family: 'Space Mono', monospace; }
+
+    /* Tweaks panel */
+    #tweaks-panel {
+      position: fixed;
+      bottom: 24px; right: 24px;
+      width: 260px;
+      background: rgba(10,15,30,0.97);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 14px;
+      padding: 20px;
+      z-index: 9999;
+      display: none;
+      backdrop-filter: blur(20px);
+      box-shadow: 0 24px 64px rgba(0,0,0,0.6);
+    }
+    #tweaks-panel.visible { display: block; }
+    .tweak-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      color: #3A4560;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      margin-top: 16px;
+    }
+    .tweak-label:first-child { margin-top: 0; }
+    .tweak-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .tweak-btn {
+      font-family: 'Space Grotesk', monospace;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.1);
+      background: rgba(255,255,255,0.05);
+      color: #8A96B3;
+      transition: all 0.15s;
+    }
+    .tweak-btn.active, .tweak-btn:hover {
+      color: #E4EAF5;
+      border-color: rgba(255,255,255,0.3);
+      background: rgba(255,255,255,0.1);
+    }
+    .tweak-swatch {
+      width: 28px; height: 28px;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: border-color 0.15s;
+    }
+    .tweak-swatch.active { border-color: white; }
+    .tweak-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      color: #E4EAF5;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+  </style>
+</head>
+<body>
+
+<div id="root"></div>
+
+<!-- Tweaks panel (outside React for clean DOM access) -->
+<div id="tweaks-panel">
+  <div class="tweak-title">
+    Tweaks
+    <span id="tweaks-close" style="cursor:pointer;color:#3A4560;font-size:18px;line-height:1;">×</span>
+  </div>
+  <div class="tweak-label">Accent color</div>
+  <div class="tweak-row" id="tweak-colors">
+    <div class="tweak-swatch active" data-color="#00C9A7" style="background:#00C9A7;"></div>
+    <div class="tweak-swatch" data-color="#0087FF" style="background:#0087FF;"></div>
+    <div class="tweak-swatch" data-color="#A78BFA" style="background:#A78BFA;"></div>
+    <div class="tweak-swatch" data-color="#F59E0B" style="background:#F59E0B;"></div>
+    <div class="tweak-swatch" data-color="#F472B6" style="background:#F472B6;"></div>
+  </div>
+  <div class="tweak-label">Background density</div>
+  <div class="tweak-row">
+    <button class="tweak-btn active" data-bg="dark">Dark</button>
+    <button class="tweak-btn" data-bg="darker">Darker</button>
+    <button class="tweak-btn" data-bg="slate">Slate</button>
+  </div>
+  <div class="tweak-label">Hero graph animation</div>
+  <div class="tweak-row">
+    <button class="tweak-btn active" data-anim="on">On</button>
+    <button class="tweak-btn" data-anim="off">Off</button>
+  </div>
+  <div class="tweak-label">Font style</div>
+  <div class="tweak-row">
+    <button class="tweak-btn active" data-font="space">Space Grotesk</button>
+    <button class="tweak-btn" data-font="inter">Inter</button>
+  </div>
+</div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="sulo-sections.jsx"></script>
+<script type="text/babel" src="sulo-explorer.jsx"></script>
+
+<script type="text/babel">
+const App = () => (
+  <>
+    <SULONav />
+    <Hero />
+    <Problem />
+    <BuildingBlocks />
+    <PostcardExplorer />
+    <UseCases />
+    <AIDemo />
+    <Tutorials />
+    <Community />
+    <Publications />
+    <Download />
+    <Team />
+    <Footer />
+  </>
+);
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+
+<script>
+// Tweaks panel logic
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "accentColor": "#00C9A7",
+  "bgStyle": "dark",
+  "animOn": true,
+  "fontStyle": "space"
+}/*EDITMODE-END*/;
+
+let tweaks = { ...TWEAK_DEFAULTS };
+const panel = document.getElementById('tweaks-panel');
+
+function applyTweaks() {
+  document.documentElement.style.setProperty('--accent', tweaks.accentColor);
+  const bgMap = { dark: '#080C1A', darker: '#040810', slate: '#0C1220' };
+  document.body.style.background = bgMap[tweaks.bgStyle] || '#080C1A';
+  const fontMap = { space: "'Space Grotesk', sans-serif", inter: "'Inter', sans-serif" };
+  document.body.style.fontFamily = fontMap[tweaks.fontStyle];
+  window.parent.postMessage({ type: '__edit_mode_set_keys', edits: tweaks }, '*');
+}
+
+// Color swatches
+document.querySelectorAll('.tweak-swatch').forEach(el => {
+  el.addEventListener('click', () => {
+    document.querySelectorAll('.tweak-swatch').forEach(s => s.classList.remove('active'));
+    el.classList.add('active');
+    tweaks.accentColor = el.dataset.color;
+    applyTweaks();
+  });
+});
+
+// BG buttons
+document.querySelectorAll('[data-bg]').forEach(el => {
+  el.addEventListener('click', () => {
+    document.querySelectorAll('[data-bg]').forEach(b => b.classList.remove('active'));
+    el.classList.add('active');
+    tweaks.bgStyle = el.dataset.bg;
+    applyTweaks();
+  });
+});
+
+// Anim buttons
+document.querySelectorAll('[data-anim]').forEach(el => {
+  el.addEventListener('click', () => {
+    document.querySelectorAll('[data-anim]').forEach(b => b.classList.remove('active'));
+    el.classList.add('active');
+    tweaks.animOn = el.dataset.anim === 'on';
+  });
+});
+
+// Font buttons
+document.querySelectorAll('[data-font]').forEach(el => {
+  el.addEventListener('click', () => {
+    document.querySelectorAll('[data-font]').forEach(b => b.classList.remove('active'));
+    el.classList.add('active');
+    tweaks.fontStyle = el.dataset.font;
+    applyTweaks();
+  });
+});
+
+// Close button
+document.getElementById('tweaks-close').addEventListener('click', () => {
+  panel.classList.remove('visible');
+  window.parent.postMessage({ type: '__deactivate_edit_mode' }, '*');
+});
+
+// Host integration
+window.addEventListener('message', e => {
+  if (e.data?.type === '__activate_edit_mode') panel.classList.add('visible');
+  if (e.data?.type === '__deactivate_edit_mode') panel.classList.remove('visible');
+});
+window.parent.postMessage({ type: '__edit_mode_available' }, '*');
+</script>
+
+</body>
+</html>
