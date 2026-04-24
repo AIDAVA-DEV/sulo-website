@@ -109,13 +109,7 @@ SELECT ?patient ?dose WHERE {
   },
 ];
 
-const TEAM = [
-  { name: 'Michel Dumontier', affil: 'Maastricht University', role: 'Principal Investigator', orcid: '0000-0003-4727-9435', url: 'https://orcid.org/0000-0003-4727-9435' },
-  { name: 'Remzi Çelebi', affil: 'Maastricht University', role: 'Ontology Engineer', orcid: '0000-0001-7769-4272', url: 'https://orcid.org/0000-0001-7769-4272' },
-  { name: 'Isabelle de Zegher', affil: 'AIDAVA', role: 'Domain Expert', orcid: '0000-0003-4514-7578', url: 'https://orcid.org/0000-0003-4514-7578' },
-  { name: 'Catalina Martínez Costa', affil: 'Medical University of Graz', role: 'Clinical Informatics', orcid: '0000-0003-1857-1744', url: 'https://orcid.org/0000-0003-1857-1744' },
-  { name: 'Stefan Schulz', affil: 'Medical University of Graz', role: 'Biomedical Ontology', orcid: '0000-0001-7222-3287', url: 'https://orcid.org/0000-0001-7222-3287' },
-];
+const TEAM = window.TEAM_DATA;
 
 // ---- ANIMATED HERO CANVAS ----
 const HeroCanvas = () => {
@@ -210,33 +204,33 @@ const SULONav = () => {
   return (
     <nav style={{
       position: 'fixed', top: 0, left: 0, right: 0, zIndex: 200,
-      background: scrolled ? 'rgba(8,12,26,0.92)' : 'transparent',
+      background: scrolled ? 'rgba(247,249,252,0.95)' : 'transparent',
       backdropFilter: scrolled ? 'blur(16px)' : 'none',
-      borderBottom: scrolled ? '1px solid rgba(255,255,255,0.06)' : 'none',
+      borderBottom: scrolled ? '1px solid rgba(0,0,0,0.08)' : 'none',
       transition: 'all 0.35s ease',
       padding: '0 clamp(1rem, 5vw, 3rem)',
     }}>
       <div style={{ maxWidth: 1160, margin: '0 auto', display: 'flex', alignItems: 'center', height: 64 }}>
         <a href="#top" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: 10, marginRight: 'auto' }}>
           <svg width="32" height="32" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="url(#logoGrad)"/><defs><linearGradient id="logoGrad" x1="0" y1="0" x2="32" y2="32"><stop offset="0%" stopColor="#00C9A7"/><stop offset="100%" stopColor="#0087FF"/></linearGradient></defs><text x="16" y="22" textAnchor="middle" fontFamily="Space Mono, monospace" fontWeight="700" fontSize="15" fill="white">S</text></svg>
-          <span style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 700, fontSize: 18, color: '#E4EAF5', letterSpacing: '-0.02em' }}>SULO</span>
+          <span style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 700, fontSize: 18, color: '#1A2236', letterSpacing: '-0.02em' }}>SULO</span>
           <span style={{ fontFamily: 'Space Mono, monospace', fontSize: 10, color: '#00C9A7', background: 'rgba(0,201,167,0.15)', padding: '2px 7px', borderRadius: 4, border: '1px solid rgba(0,201,167,0.3)' }}>v0.2.4</span>
         </a>
         <div style={{ display: 'flex', gap: 2, alignItems: 'center' }}>
           {links.map(l => (
             <a key={l.href} href={l.href}
-              style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: 14, fontWeight: 500, color: '#8A96B3', textDecoration: 'none', padding: '6px 13px', borderRadius: 7, transition: 'all 0.15s' }}
-              onMouseEnter={e => { e.currentTarget.style.color = '#E4EAF5'; e.currentTarget.style.background = 'rgba(255,255,255,0.06)'; }}
-              onMouseLeave={e => { e.currentTarget.style.color = '#8A96B3'; e.currentTarget.style.background = 'transparent'; }}
+              style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: 14, fontWeight: 500, color: '#6B7FA3', textDecoration: 'none', padding: '6px 13px', borderRadius: 7, transition: 'all 0.15s' }}
+              onMouseEnter={e => { e.currentTarget.style.color = '#1A2236'; e.currentTarget.style.background = 'rgba(0,0,0,0.08)'; }}
+              onMouseLeave={e => { e.currentTarget.style.color = '#6B7FA3'; e.currentTarget.style.background = 'transparent'; }}
             >{l.label}</a>
           ))}
-          <a href="Policymakers.html"
+          <a href="policymakers.html"
             style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: 13, fontWeight: 600, color: '#D97B4F', background: 'rgba(217,123,79,0.1)', border: '1px solid rgba(217,123,79,0.25)', textDecoration: 'none', padding: '6px 13px', borderRadius: 7, marginLeft: 2, transition: 'all 0.15s' }}
             onMouseEnter={e => { e.currentTarget.style.background = 'rgba(217,123,79,0.18)'; }}
             onMouseLeave={e => { e.currentTarget.style.background = 'rgba(217,123,79,0.1)'; }}
           >For Policymakers</a>
           <a href="#download"
-            style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: 13, fontWeight: 700, color: '#080C1A', background: 'linear-gradient(135deg,#00C9A7,#00A0FF)', textDecoration: 'none', padding: '7px 18px', borderRadius: 8, marginLeft: 8, transition: 'opacity 0.15s', letterSpacing: '0.01em' }}
+            style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: 13, fontWeight: 700, color: '#fff', background: 'linear-gradient(135deg,#00C9A7,#00A0FF)', textDecoration: 'none', padding: '7px 18px', borderRadius: 8, marginLeft: 8, transition: 'opacity 0.15s', letterSpacing: '0.01em' }}
             onMouseEnter={e => e.currentTarget.style.opacity = '0.85'}
             onMouseLeave={e => e.currentTarget.style.opacity = '1'}
           >Get SULO ↓</a>
@@ -255,25 +249,25 @@ const Hero = () => (
         <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#00C9A7', display: 'inline-block', boxShadow: '0 0 8px #00C9A7' }} />
         <span style={{ fontFamily: 'Space Mono, monospace', fontSize: 11, color: '#00C9A7', letterSpacing: '0.08em' }}>CC0 · OWL 2 · JOWO/FOIS 2025 · Horizon Europe AIDAVA</span>
       </div>
-      <h1 style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: 'clamp(2.8rem, 7vw, 5.5rem)', fontWeight: 800, color: '#E4EAF5', lineHeight: 1.05, letterSpacing: '-0.04em', margin: '0 0 24px', maxWidth: 820 }}>
+      <h1 style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: 'clamp(2.8rem, 7vw, 5.5rem)', fontWeight: 800, color: '#1A2236', lineHeight: 1.05, letterSpacing: '-0.04em', margin: '0 0 24px', maxWidth: 820 }}>
         A shared language<br />
         <span style={{ background: 'linear-gradient(90deg, #00C9A7, #0087FF)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>for machine-readable data.</span>
       </h1>
-      <p style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: 'clamp(1rem, 2vw, 1.2rem)', color: '#8A96B3', lineHeight: 1.7, maxWidth: 600, margin: '0 0 44px' }}>
+      <p style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: 'clamp(1rem, 2vw, 1.2rem)', color: '#6B7FA3', lineHeight: 1.7, maxWidth: 600, margin: '0 0 44px' }}>
         SULO is a minimal upper-level ontology — a small, formal set of building blocks that lets data from any source mean the same thing to any machine. Simple enough to adopt, rigorous enough to reason over.
       </p>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'center' }}>
-        <a href="#explore" style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 700, fontSize: 15, color: '#080C1A', background: 'linear-gradient(135deg,#00C9A7,#00A0FF)', textDecoration: 'none', padding: '13px 28px', borderRadius: 10, display: 'inline-flex', alignItems: 'center', gap: 8, transition: 'transform 0.15s, box-shadow 0.15s', boxShadow: '0 4px 24px rgba(0,201,167,0.3)' }}
+        <a href="#explore" style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 700, fontSize: 15, color: '#fff', background: 'linear-gradient(135deg,#00C9A7,#00A0FF)', textDecoration: 'none', padding: '13px 28px', borderRadius: 10, display: 'inline-flex', alignItems: 'center', gap: 8, transition: 'transform 0.15s, box-shadow 0.15s', boxShadow: '0 4px 24px rgba(0,201,167,0.3)' }}
           onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-1px)'; e.currentTarget.style.boxShadow = '0 8px 32px rgba(0,201,167,0.4)'; }}
           onMouseLeave={e => { e.currentTarget.style.transform = 'none'; e.currentTarget.style.boxShadow = '0 4px 24px rgba(0,201,167,0.3)'; }}
         >Explore the Ontology →</a>
-        <a href="https://ceur-ws.org/Vol-3882/jowo-paper-7.pdf" target="_blank" rel="noopener" style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 600, fontSize: 15, color: '#E4EAF5', background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.12)', textDecoration: 'none', padding: '13px 28px', borderRadius: 10, transition: 'background 0.15s' }}
-          onMouseEnter={e => e.currentTarget.style.background = 'rgba(255,255,255,0.1)'}
-          onMouseLeave={e => e.currentTarget.style.background = 'rgba(255,255,255,0.06)'}
+        <a href="https://github.com/AIDAVA-DEV/sulo/blob/main/docs/papers/FOUST2025/SULO_FOUST2025.pdf" target="_blank" rel="noopener" style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 600, fontSize: 15, color: '#1A2236', background: 'rgba(0,0,0,0.08)', border: '1px solid rgba(0,0,0,0.15)', textDecoration: 'none', padding: '13px 28px', borderRadius: 10, transition: 'background 0.15s' }}
+          onMouseEnter={e => e.currentTarget.style.background = 'rgba(0,0,0,0.12)'}
+          onMouseLeave={e => e.currentTarget.style.background = 'rgba(0,0,0,0.08)'}
         >Read the Paper</a>
-        <a href="https://github.com/AIDAVA-DEV/sulo" target="_blank" rel="noopener" style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 600, fontSize: 15, color: '#8A96B3', textDecoration: 'none', padding: '13px 20px', borderRadius: 10, display: 'inline-flex', alignItems: 'center', gap: 8, transition: 'color 0.15s' }}
-          onMouseEnter={e => e.currentTarget.style.color = '#E4EAF5'}
-          onMouseLeave={e => e.currentTarget.style.color = '#8A96B3'}
+        <a href="https://github.com/AIDAVA-DEV/sulo" target="_blank" rel="noopener" style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 600, fontSize: 15, color: '#6B7FA3', textDecoration: 'none', padding: '13px 20px', borderRadius: 10, display: 'inline-flex', alignItems: 'center', gap: 8, transition: 'color 0.15s' }}
+          onMouseEnter={e => e.currentTarget.style.color = '#1A2236'}
+          onMouseLeave={e => e.currentTarget.style.color = '#6B7FA3'}
         >
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
           GitHub
@@ -282,8 +276,8 @@ const Hero = () => (
       <div style={{ marginTop: 72, display: 'flex', gap: 48, flexWrap: 'wrap' }}>
         {[['8', 'Core classes'],['5', 'Object properties'],['CC0', 'License'],['OWL 2', 'Standard']].map(([v,l]) => (
           <div key={l}>
-            <div style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 800, fontSize: 28, color: '#E4EAF5', letterSpacing: '-0.03em' }}>{v}</div>
-            <div style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: 13, color: '#5A6480', marginTop: 2 }}>{l}</div>
+            <div style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 800, fontSize: 28, color: '#1A2236', letterSpacing: '-0.03em' }}>{v}</div>
+            <div style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: 13, color: '#4A5568', marginTop: 2 }}>{l}</div>
           </div>
         ))}
       </div>
@@ -300,12 +294,12 @@ const Problem = () => {
     { label: 'Domain ontology', code: ':Patient123\n  ex:diagnosedWith\n  ex:T2Diabetes .', color: '#8B5CF6' },
   ];
   return (
-    <section id="problem" style={{ padding: '120px 0', background: 'linear-gradient(180deg, transparent 0%, rgba(15,21,37,0.6) 100%)' }}>
+    <section id="problem" style={{ padding: '120px 0', background: 'linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.03) 100%)' }}>
       <div style={sectionStyles}>
         <div style={{ display: 'flex', gap: 8, alignItems: 'center', marginBottom: 16 }}>
           <span style={{ fontFamily: 'Space Mono, monospace', fontSize: 11, color: '#F59E0B', letterSpacing: '0.1em', textTransform: 'uppercase' }}>The Problem</span>
         </div>
-        <h2 style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 800, fontSize: 'clamp(2rem,4vw,3rem)', color: '#E4EAF5', letterSpacing: '-0.03em', margin: '0 0 16px' }}>
+        <h2 style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 800, fontSize: 'clamp(2rem,4vw,3rem)', color: '#1A2236', letterSpacing: '-0.03em', margin: '0 0 16px' }}>
           Everyone models the world differently.
         </h2>
         <p style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: 17, color: '#6B7FA3', lineHeight: 1.7, maxWidth: 640, margin: '0 0 64px' }}>
@@ -313,23 +307,23 @@ const Problem = () => {
         </p>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 20, marginBottom: 56 }}>
           {fragCards.map(c => (
-            <div key={c.label} style={{ background: 'rgba(15,21,37,0.8)', border: `1px solid ${c.color}30`, borderRadius: 14, padding: 24, backdropFilter: 'blur(8px)' }}>
+            <div key={c.label} style={{ background: '#FFFFFF', border: `1px solid ${c.color}30`, borderRadius: 14, padding: 24, backdropFilter: 'blur(8px)' }}>
               <div style={{ fontFamily: 'Space Mono, monospace', fontSize: 11, color: c.color, letterSpacing: '0.08em', marginBottom: 12 }}>{c.label.toUpperCase()}</div>
-              <pre style={{ fontFamily: 'Space Mono, monospace', fontSize: 12, color: '#A0AABF', margin: 0, lineHeight: 1.8, whiteSpace: 'pre-wrap' }}>{c.code}</pre>
+              <pre style={{ fontFamily: 'Space Mono, monospace', fontSize: 12, color: '#475569', margin: 0, lineHeight: 1.8, whiteSpace: 'pre-wrap' }}>{c.code}</pre>
             </div>
           ))}
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 1, background: 'rgba(255,255,255,0.04)', borderRadius: 16, overflow: 'hidden', marginBottom: 80 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 1, background: 'rgba(0,0,0,0.05)', borderRadius: 16, overflow: 'hidden', marginBottom: 80 }}>
           {[
             { icon: '⚡', title: 'Interoperability is manual', body: 'Data integration becomes a patchwork of one-off mappings. Expensive, slow, error-prone.' },
             { icon: '🧩', title: 'Ontologies are too weak or too complex', body: 'Simple schemas lack semantics. Heavy upper ontologies have low adoption due to complexity.' },
             { icon: '🤖', title: 'AI inherits the confusion', body: 'Models trained on inconsistent data learn inconsistent patterns — poor generalization, limited trust.' },
           ].map(item => (
-            <div key={item.title} style={{ padding: '32px 28px', background: 'rgba(15,21,37,0.9)' }}>
+            <div key={item.title} style={{ padding: '32px 28px', background: '#FFFFFF' }}>
               <div style={{ fontSize: 28, marginBottom: 14 }}>{item.icon}</div>
-              <div style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 700, fontSize: 16, color: '#E4EAF5', marginBottom: 8 }}>{item.title}</div>
-              <div style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: 14, color: '#5A6480', lineHeight: 1.65 }}>{item.body}</div>
+              <div style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 700, fontSize: 16, color: '#1A2236', marginBottom: 8 }}>{item.title}</div>
+              <div style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: 14, color: '#4A5568', lineHeight: 1.65 }}>{item.body}</div>
             </div>
           ))}
         </div>
@@ -337,7 +331,7 @@ const Problem = () => {
         <div style={{ background: 'linear-gradient(135deg, rgba(0,201,167,0.06) 0%, rgba(0,135,255,0.06) 100%)', border: '1px solid rgba(0,201,167,0.2)', borderRadius: 16, padding: '40px 44px', display: 'flex', flexWrap: 'wrap', gap: 32, alignItems: 'center' }}>
           <div style={{ flex: '1 1 380px' }}>
             <div style={{ fontFamily: 'Space Mono, monospace', fontSize: 11, color: '#00C9A7', letterSpacing: '0.08em', marginBottom: 12 }}>THE SULO APPROACH</div>
-            <h3 style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 800, fontSize: 24, color: '#E4EAF5', letterSpacing: '-0.02em', margin: '0 0 12px' }}>
+            <h3 style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 800, fontSize: 24, color: '#1A2236', letterSpacing: '-0.02em', margin: '0 0 12px' }}>
               Same diagnosis, one shared pattern.
             </h3>
             <p style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: 15, color: '#6B7FA3', lineHeight: 1.7, margin: 0 }}>
@@ -345,8 +339,8 @@ const Problem = () => {
             </p>
           </div>
           <div style={{ flex: '1 1 280px', background: 'rgba(0,0,0,0.3)', borderRadius: 10, padding: 20 }}>
-            <pre style={{ fontFamily: 'Space Mono, monospace', fontSize: 12, color: '#A0AABF', margin: 0, lineHeight: 1.9 }}>
-<span style={{color:'#00C9A7'}}>:Diagnosis_event</span> a sulo:<span style={{color:'#F59E0B'}}>Process</span> ;{'\n'}{'  '}sulo:hasParticipant :<span style={{color:'#34D399'}}>InputRole</span> ;{'   '}<span style={{color:'#5A6480'}}># direct link to role</span>{'\n'}{'  '}sulo:hasParticipant :<span style={{color:'#6EE7B7'}}>OutputRole</span> .{'  '}<span style={{color:'#5A6480'}}># direct link to role</span>{'\n'}{'\n'}<span style={{color:'#5A6480'}}># PRO pattern — role bearers</span>{'\n'}<span style={{color:'#34D399'}}>:InputRole</span> a sulo:<span style={{color:'#34D399'}}>Role</span> .{'\n'}<span style={{color:'#3B82F6'}}>:Patient123</span> a sulo:<span style={{color:'#3B82F6'}}>Object</span> ;{'\n'}{'  '}sulo:hasFeature :<span style={{color:'#34D399'}}>InputRole</span> .{'\n'}{'\n'}<span style={{color:'#6EE7B7'}}>:OutputRole</span> a sulo:<span style={{color:'#6EE7B7'}}>Role</span> .{'\n'}<span style={{color:'#06B6D4'}}>:DiagnosisStatement</span> a sulo:<span style={{color:'#06B6D4'}}>InformationObject</span> ;{'\n'}{'  '}sulo:hasFeature :<span style={{color:'#6EE7B7'}}>OutputRole</span> ;{'\n'}{'  '}sulo:refersTo :<span style={{color:'#10B981'}}>DiabetesType2Condition</span> .{'\n'}{'\n'}<span style={{color:'#5A6480'}}># inferred via role chain:</span>{'\n'}<span style={{color:'#5A6480'}}># hasParticipant ∘ isFeatureOf⁻¹ → hasParticipant</span>{'\n'}<span style={{color:'#5A6480'}}># ∴ Diagnosis_event hasParticipant Patient123 ✓</span>
+            <pre style={{ fontFamily: 'Space Mono, monospace', fontSize: 12, color: '#475569', margin: 0, lineHeight: 1.9 }}>
+<span style={{color:'#00C9A7'}}>:Diagnosis_event</span> a sulo:<span style={{color:'#F59E0B'}}>Process</span> ;{'\n'}{'  '}sulo:hasParticipant :<span style={{color:'#34D399'}}>InputRole</span> ;{'   '}<span style={{color:'#4A5568'}}># direct link to role</span>{'\n'}{'  '}sulo:hasParticipant :<span style={{color:'#6EE7B7'}}>OutputRole</span> .{'  '}<span style={{color:'#4A5568'}}># direct link to role</span>{'\n'}{'\n'}<span style={{color:'#4A5568'}}># PRO pattern — role bearers</span>{'\n'}<span style={{color:'#34D399'}}>:InputRole</span> a sulo:<span style={{color:'#34D399'}}>Role</span> .{'\n'}<span style={{color:'#3B82F6'}}>:Patient123</span> a sulo:<span style={{color:'#3B82F6'}}>Object</span> ;{'\n'}{'  '}sulo:hasFeature :<span style={{color:'#34D399'}}>InputRole</span> .{'\n'}{'\n'}<span style={{color:'#6EE7B7'}}>:OutputRole</span> a sulo:<span style={{color:'#6EE7B7'}}>Role</span> .{'\n'}<span style={{color:'#06B6D4'}}>:DiagnosisStatement</span> a sulo:<span style={{color:'#06B6D4'}}>InformationObject</span> ;{'\n'}{'  '}sulo:hasFeature :<span style={{color:'#6EE7B7'}}>OutputRole</span> ;{'\n'}{'  '}sulo:refersTo :<span style={{color:'#10B981'}}>DiabetesType2Condition</span> .{'\n'}{'\n'}<span style={{color:'#4A5568'}}># inferred via role chain:</span>{'\n'}<span style={{color:'#4A5568'}}># hasParticipant ∘ isFeatureOf⁻¹ → hasParticipant</span>{'\n'}<span style={{color:'#4A5568'}}># ∴ Diagnosis_event hasParticipant Patient123 ✓</span>
 </pre>
           </div>
         </div>
@@ -399,7 +393,7 @@ const BuildingBlocks = () => {
         <div style={{ marginBottom: 16 }}>
           <span style={{ fontFamily: 'Space Mono, monospace', fontSize: 11, color: '#00C9A7', letterSpacing: '0.1em', textTransform: 'uppercase' }}>Class Hierarchy</span>
         </div>
-        <h2 style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 800, fontSize: 'clamp(2rem,4vw,3rem)', color: '#E4EAF5', letterSpacing: '-0.03em', margin: '0 0 12px' }}>
+        <h2 style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 800, fontSize: 'clamp(2rem,4vw,3rem)', color: '#1A2236', letterSpacing: '-0.03em', margin: '0 0 12px' }}>
           The SULO class tree.
         </h2>
         <p style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: 17, color: '#6B7FA3', lineHeight: 1.7, maxWidth: 560, margin: '0 0 40px' }}>
@@ -410,7 +404,7 @@ const BuildingBlocks = () => {
         <div style={{ display: 'grid', gridTemplateColumns: '280px 1fr', gap: 20, alignItems: 'start', marginBottom: 48 }}>
 
           {/* Detail panel — sticky left */}
-          <div style={{ background: 'rgba(10,14,28,0.9)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 14, padding: '24px 20px', position: 'sticky', top: 80, minHeight: 200 }}>
+          <div style={{ background: 'rgba(10,14,28,0.9)', border: '1px solid rgba(0,0,0,0.1)', borderRadius: 14, padding: '24px 20px', position: 'sticky', top: 80, minHeight: 200 }}>
             {selNode ? (
               <>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 10 }}>
@@ -418,13 +412,13 @@ const BuildingBlocks = () => {
                   <span style={{ fontFamily: 'Space Mono, monospace', fontSize: 12, fontWeight: 700, color: selNode.color }}>{selNode.id}</span>
                 </div>
                 {selNode.parent && (
-                  <div style={{ fontFamily: 'Space Mono, monospace', fontSize: 10, color: '#3A4560', marginBottom: 12 }}>subClassOf {selNode.parent}</div>
+                  <div style={{ fontFamily: 'Space Mono, monospace', fontSize: 10, color: '#94A3B8', marginBottom: 12 }}>subClassOf {selNode.parent}</div>
                 )}
-                <p style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: 13, color: '#A0AABF', lineHeight: 1.65, margin: '0 0 16px' }}>{selNode.def}</p>
+                <p style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: 13, color: '#475569', lineHeight: 1.65, margin: '0 0 16px' }}>{selNode.def}</p>
                 <div style={{ fontFamily: 'Space Mono, monospace', fontSize: 10, color: selNode.color + 'AA', marginBottom: 8 }}>EXAMPLES</div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 5, marginBottom: relatedEdges.length ? 18 : 0 }}>
                   {selNode.examples.map(ex => (
-                    <span key={ex} style={{ fontFamily: 'Space Mono, monospace', fontSize: 11, color: '#8A96B3', background: 'rgba(255,255,255,0.04)', border: `1px solid ${selNode.color}20`, padding: '4px 10px', borderRadius: 5 }}>{ex}</span>
+                    <span key={ex} style={{ fontFamily: 'Space Mono, monospace', fontSize: 11, color: '#6B7FA3', background: 'rgba(0,0,0,0.05)', border: `1px solid ${selNode.color}20`, padding: '4px 10px', borderRadius: 5 }}>{ex}</span>
                   ))}
                 </div>
                 {relatedEdges.length > 0 && (
@@ -433,7 +427,7 @@ const BuildingBlocks = () => {
                     {relatedEdges.map((e, i) => (
                       <div key={i} style={{ fontFamily: 'Space Mono, monospace', fontSize: 11, color: '#6B7FA3', marginBottom: 6, lineHeight: 1.5 }}>
                         <span style={{ color: e.color }}>{e.from}</span>
-                        <span style={{ color: '#3A4560' }}> —{e.label}→ </span>
+                        <span style={{ color: '#94A3B8' }}> —{e.label}→ </span>
                         <span style={{ color: e.color + 'CC' }}>{e.to}</span>
                       </div>
                     ))}
@@ -443,13 +437,13 @@ const BuildingBlocks = () => {
             ) : (
               <div style={{ textAlign: 'center', paddingTop: 56 }}>
                 <div style={{ fontSize: 28, marginBottom: 12, opacity: 0.15 }}>◉</div>
-                <div style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: 13, color: '#2A3A54', lineHeight: 1.6 }}>Click any class<br/>to explore</div>
+                <div style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: 13, color: '#8896B0', lineHeight: 1.6 }}>Click any class<br/>to explore</div>
               </div>
             )}
           </div>
 
           {/* Indented tree */}
-          <div style={{ background: 'rgba(10,14,28,0.8)', border: '1px solid rgba(255,255,255,0.07)', borderRadius: 16, padding: '24px 20px' }}>
+          <div style={{ background: 'rgba(10,14,28,0.8)', border: '1px solid rgba(0,0,0,0.1)', borderRadius: 16, padding: '24px 20px' }}>
             {TREE_LIST.map((node, i) => {
               const isSel = sel === node.id;
               const isDim = sel && !isSel;
@@ -461,14 +455,14 @@ const BuildingBlocks = () => {
                   {node.indent > 0 && (
                     <div style={{ width: 12, height: 1, background: node.color + '50', marginRight: 6, flexShrink: 0 }} />
                   )}
-                  <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: isSel ? node.color + '20' : 'rgba(255,255,255,0.03)', border: `1px solid ${isSel ? node.color + '55' : node.color + '22'}`, borderRadius: 8, padding: '8px 14px', transition: 'all 0.15s', flex: '0 0 auto' }}
+                  <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: isSel ? node.color + '20' : 'rgba(0,0,0,0.04)', border: `1px solid ${isSel ? node.color + '55' : node.color + '22'}`, borderRadius: 8, padding: '8px 14px', transition: 'all 0.15s', flex: '0 0 auto' }}
                     onMouseEnter={e => { if (!isSel) { e.currentTarget.style.background = node.color + '12'; e.currentTarget.style.borderColor = node.color + '40'; }}}
-                    onMouseLeave={e => { if (!isSel) { e.currentTarget.style.background = 'rgba(255,255,255,0.03)'; e.currentTarget.style.borderColor = node.color + '22'; }}}>
+                    onMouseLeave={e => { if (!isSel) { e.currentTarget.style.background = 'rgba(0,0,0,0.04)'; e.currentTarget.style.borderColor = node.color + '22'; }}}>
                     <div style={{ width: 8, height: 8, borderRadius: '50%', background: node.color, boxShadow: isSel ? `0 0 8px ${node.color}` : 'none', flexShrink: 0 }} />
                     <span style={{ fontFamily: 'Space Mono, monospace', fontSize: 12, fontWeight: 600, color: isSel ? node.color : node.color + 'DD', whiteSpace: 'nowrap' }}>{node.id}</span>
                   </div>
                   {node.parent && (
-                    <span style={{ fontFamily: 'Space Mono, monospace', fontSize: 10, color: '#2A3A54', marginLeft: 10 }}>⊂ {node.parent}</span>
+                    <span style={{ fontFamily: 'Space Mono, monospace', fontSize: 10, color: '#8896B0', marginLeft: 10 }}>⊂ {node.parent}</span>
                   )}
                 </div>
               );
@@ -482,12 +476,12 @@ const BuildingBlocks = () => {
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: 12 }}>
           {RELATIONS.map(rel => (
-            <div key={rel.id} style={{ background: 'rgba(15,21,37,0.7)', border: '1px solid rgba(255,255,255,0.06)', borderRadius: 10, padding: '16px 20px', display: 'flex', gap: 14, alignItems: 'flex-start' }}>
+            <div key={rel.id} style={{ background: '#FFFFFF', border: '1px solid rgba(0,0,0,0.08)', borderRadius: 10, padding: '16px 20px', display: 'flex', gap: 14, alignItems: 'flex-start' }}>
               <div style={{ width: 2, borderRadius: 2, background: rel.color, alignSelf: 'stretch', flexShrink: 0, minHeight: 40 }} />
               <div>
                 <div style={{ fontFamily: 'Space Mono, monospace', fontSize: 12, color: rel.color, marginBottom: 4 }}>{rel.label}</div>
                 <div style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: 13, color: '#6B7FA3', lineHeight: 1.6 }}>{rel.definition}</div>
-                <div style={{ fontFamily: 'Space Mono, monospace', fontSize: 11, color: '#3A4560', marginTop: 6 }}>{rel.domain} → {rel.range}</div>
+                <div style={{ fontFamily: 'Space Mono, monospace', fontSize: 11, color: '#94A3B8', marginTop: 6 }}>{rel.domain} → {rel.range}</div>
               </div>
             </div>
           ))}
@@ -503,26 +497,26 @@ const UseCases = () => {
   const uc = USE_CASES.find(u => u.id === tab);
   const sectionStyles = { maxWidth: 1160, margin: '0 auto', padding: '0 clamp(1rem,5vw,3rem)' };
   return (
-    <section id="usecases" style={{ padding: '120px 0', background: 'rgba(8,12,26,0.5)' }}>
+    <section id="usecases" style={{ padding: '120px 0', background: 'rgba(0,0,0,0.03)' }}>
       <div style={sectionStyles}>
         <div style={{ marginBottom: 16 }}>
           <span style={{ fontFamily: 'Space Mono, monospace', fontSize: 11, color: '#00C9A7', letterSpacing: '0.1em', textTransform: 'uppercase' }}>Use Cases</span>
         </div>
-        <h2 style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 800, fontSize: 'clamp(2rem,4vw,3rem)', color: '#E4EAF5', letterSpacing: '-0.03em', margin: '0 0 48px' }}>
+        <h2 style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 800, fontSize: 'clamp(2rem,4vw,3rem)', color: '#1A2236', letterSpacing: '-0.03em', margin: '0 0 48px' }}>
           SULO in practice.
         </h2>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 40 }}>
           {USE_CASES.map(u => (
             <button key={u.id} onClick={() => setTab(u.id)}
-              style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 600, fontSize: 14, color: tab === u.id ? '#080C1A' : '#8A96B3', background: tab === u.id ? u.color : 'rgba(255,255,255,0.05)', border: `1px solid ${tab === u.id ? u.color : 'rgba(255,255,255,0.08)'}`, padding: '9px 18px', borderRadius: 8, cursor: 'pointer', transition: 'all 0.15s' }}
+              style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 600, fontSize: 14, color: tab === u.id ? '#fff' : '#6B7FA3', background: tab === u.id ? u.color : 'rgba(0,0,0,0.05)', border: `1px solid ${tab === u.id ? u.color : 'rgba(0,0,0,0.1)'}`, padding: '9px 18px', borderRadius: 8, cursor: 'pointer', transition: 'all 0.15s' }}
             >{u.emoji} {u.label}</button>
           ))}
         </div>
         {uc && (
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 24, alignItems: 'start' }}>
-            <div style={{ background: 'rgba(15,21,37,0.8)', border: `1px solid ${uc.color}25`, borderRadius: 14, padding: '32px 36px' }}>
+            <div style={{ background: '#FFFFFF', border: `1px solid ${uc.color}25`, borderRadius: 14, padding: '32px 36px' }}>
               <div style={{ fontFamily: 'Space Mono, monospace', fontSize: 11, color: uc.color, letterSpacing: '0.08em', marginBottom: 12 }}>{uc.audience.toUpperCase()}</div>
-              <h3 style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 800, fontSize: 22, color: '#E4EAF5', letterSpacing: '-0.02em', margin: '0 0 8px' }}>{uc.tagline}</h3>
+              <h3 style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 800, fontSize: 22, color: '#1A2236', letterSpacing: '-0.02em', margin: '0 0 8px' }}>{uc.tagline}</h3>
               <p style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: 15, color: '#6B7FA3', lineHeight: 1.7, margin: '0 0 24px' }}>{uc.description}</p>
               {uc.id === 'pizza' && (
                 <a href="https://github.com/MaastrichtU-IDS/sulo-tutorial" target="_blank" rel="noopener"
@@ -531,12 +525,12 @@ const UseCases = () => {
                 </a>
               )}
             </div>
-            <div style={{ background: 'rgba(0,0,0,0.4)', border: '1px solid rgba(255,255,255,0.07)', borderRadius: 14, padding: '28px 32px' }}>
-              <div style={{ fontFamily: 'Space Mono, monospace', fontSize: 11, color: '#3A4560', marginBottom: 14, display: 'flex', justifyContent: 'space-between' }}>
+            <div style={{ background: 'rgba(0,0,0,0.4)', border: '1px solid rgba(0,0,0,0.1)', borderRadius: 14, padding: '28px 32px' }}>
+              <div style={{ fontFamily: 'Space Mono, monospace', fontSize: 11, color: '#94A3B8', marginBottom: 14, display: 'flex', justifyContent: 'space-between' }}>
                 <span>turtle</span>
                 <span style={{ color: uc.color }}>SULO pattern</span>
               </div>
-              <pre style={{ fontFamily: 'Space Mono, monospace', fontSize: 12, color: '#8A96B3', margin: 0, lineHeight: 1.9, overflowX: 'auto', whiteSpace: 'pre-wrap' }}>{uc.code}</pre>
+              <pre style={{ fontFamily: 'Space Mono, monospace', fontSize: 12, color: '#6B7FA3', margin: 0, lineHeight: 1.9, overflowX: 'auto', whiteSpace: 'pre-wrap' }}>{uc.code}</pre>
             </div>
           </div>
         )}
@@ -560,11 +554,11 @@ const Tutorials = () => {
         <div style={{ marginBottom: 16 }}><span style={{ fontFamily: 'Space Mono, monospace', fontSize: 11, color: '#00C9A7', letterSpacing: '0.1em', textTransform: 'uppercase' }}>Tutorials</span></div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 24, alignItems: 'flex-end', marginBottom: 48 }}>
           <div>
-            <h2 style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 800, fontSize: 'clamp(2rem,4vw,3rem)', color: '#E4EAF5', letterSpacing: '-0.03em', margin: 0 }}>Learn by doing.</h2>
+            <h2 style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 800, fontSize: 'clamp(2rem,4vw,3rem)', color: '#1A2236', letterSpacing: '-0.03em', margin: 0 }}>Learn by doing.</h2>
             <p style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: 17, color: '#6B7FA3', lineHeight: 1.7, maxWidth: 500, margin: '12px 0 0' }}>Interactive Jupyter notebooks — run in your browser, no setup needed.</p>
           </div>
           <a href="https://github.com/MaastrichtU-IDS/sulo-tutorial" target="_blank" rel="noopener"
-            style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 600, fontSize: 14, color: '#E4EAF5', background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.12)', textDecoration: 'none', padding: '10px 20px', borderRadius: 8, display: 'inline-flex', alignItems: 'center', gap: 8, whiteSpace: 'nowrap' }}>
+            style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 600, fontSize: 14, color: '#1A2236', background: 'rgba(0,0,0,0.08)', border: '1px solid rgba(0,0,0,0.15)', textDecoration: 'none', padding: '10px 20px', borderRadius: 8, display: 'inline-flex', alignItems: 'center', gap: 8, whiteSpace: 'nowrap' }}>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
             All Tutorials on GitHub
           </a>
@@ -572,16 +566,16 @@ const Tutorials = () => {
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: 14 }}>
           {tutorials.map((t, i) => (
             <a key={t.title} href="https://github.com/MaastrichtU-IDS/sulo-tutorial" target="_blank" rel="noopener"
-              style={{ textDecoration: 'none', background: 'rgba(15,21,37,0.8)', border: '1px solid rgba(255,255,255,0.07)', borderRadius: 12, padding: '24px 26px', transition: 'border-color 0.15s, transform 0.15s', display: 'block' }}
+              style={{ textDecoration: 'none', background: '#FFFFFF', border: '1px solid rgba(0,0,0,0.1)', borderRadius: 12, padding: '24px 26px', transition: 'border-color 0.15s, transform 0.15s', display: 'block' }}
               onMouseEnter={e => { e.currentTarget.style.borderColor = 'rgba(0,201,167,0.3)'; e.currentTarget.style.transform = 'translateY(-2px)'; }}
-              onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(255,255,255,0.07)'; e.currentTarget.style.transform = 'none'; }}
+              onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(0,0,0,0.1)'; e.currentTarget.style.transform = 'none'; }}
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 14 }}>
-                <span style={{ fontFamily: 'Space Mono, monospace', fontSize: 11, color: '#3A4560' }}>0{i+1}</span>
+                <span style={{ fontFamily: 'Space Mono, monospace', fontSize: 11, color: '#94A3B8' }}>0{i+1}</span>
                 <span style={{ fontFamily: 'Space Mono, monospace', fontSize: 10, color: t.tag === 'Beginner' ? '#10B981' : '#F59E0B', background: t.tag === 'Beginner' ? 'rgba(16,185,129,0.1)' : 'rgba(245,158,11,0.1)', padding: '2px 8px', borderRadius: 4, border: `1px solid ${t.tag === 'Beginner' ? 'rgba(16,185,129,0.3)' : 'rgba(245,158,11,0.3)'}` }}>{t.tag}</span>
               </div>
-              <div style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 700, fontSize: 15, color: '#E4EAF5', marginBottom: 8 }}>{t.title}</div>
-              <div style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: 13, color: '#5A6480', lineHeight: 1.6 }}>{t.desc}</div>
+              <div style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 700, fontSize: 15, color: '#1A2236', marginBottom: 8 }}>{t.title}</div>
+              <div style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: 13, color: '#4A5568', lineHeight: 1.6 }}>{t.desc}</div>
             </a>
           ))}
         </div>
@@ -628,7 +622,7 @@ const Countdown = () => {
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 24, alignItems: 'center', justifyContent: 'space-between' }}>
         <div>
           <div style={{ fontFamily: 'Space Mono, monospace', fontSize: 10, color: '#00C9A7', letterSpacing: '0.1em', marginBottom: 8 }}>NEXT MONTHLY MEETING</div>
-          <div style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 600, fontSize: 15, color: '#E4EAF5' }}>{nextDate}</div>
+          <div style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 600, fontSize: 15, color: '#1A2236' }}>{nextDate}</div>
         </div>
         <div style={{ display: 'flex', gap: 20, alignItems: 'flex-end' }}>
           {[['d','Days'],['h','Hrs'],['m','Min'],['s','Sec']].map(([k, l]) => (
@@ -636,7 +630,7 @@ const Countdown = () => {
               <div style={{ fontFamily: 'Space Mono, monospace', fontWeight: 700, fontSize: 32, color: '#00C9A7', lineHeight: 1, minWidth: 52, textAlign: 'center' }}>
                 {String(timeLeft[k]).padStart(2, '0')}
               </div>
-              <div style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: 11, color: '#3A4560', marginTop: 4 }}>{l}</div>
+              <div style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: 11, color: '#94A3B8', marginTop: 4 }}>{l}</div>
             </div>
           ))}
         </div>
@@ -649,26 +643,26 @@ const Countdown = () => {
 const Community = () => {
   const sectionStyles = { maxWidth: 1160, margin: '0 auto', padding: '0 clamp(1rem,5vw,3rem)' };
   return (
-    <section id="community" style={{ padding: '120px 0', background: 'rgba(8,12,26,0.5)' }}>
+    <section id="community" style={{ padding: '120px 0', background: 'rgba(0,0,0,0.03)' }}>
       <div style={sectionStyles}>
         <div style={{ marginBottom: 16 }}><span style={{ fontFamily: 'Space Mono, monospace', fontSize: 11, color: '#00C9A7', letterSpacing: '0.1em', textTransform: 'uppercase' }}>Community</span></div>
-        <h2 style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 800, fontSize: 'clamp(2rem,4vw,3rem)', color: '#E4EAF5', letterSpacing: '-0.03em', margin: '0 0 40px' }}>Get involved.</h2>
+        <h2 style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 800, fontSize: 'clamp(2rem,4vw,3rem)', color: '#1A2236', letterSpacing: '-0.03em', margin: '0 0 40px' }}>Get involved.</h2>
         <Countdown />
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 20 }}>
           <div style={{ background: 'linear-gradient(135deg, rgba(0,201,167,0.08) 0%, rgba(0,135,255,0.05) 100%)', border: '1px solid rgba(0,201,167,0.2)', borderRadius: 16, padding: '36px 36px' }}>
             <div style={{ fontSize: 32, marginBottom: 16 }}>📅</div>
-            <h3 style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 700, fontSize: 20, color: '#E4EAF5', margin: '0 0 10px' }}>Monthly Working Sessions</h3>
+            <h3 style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 700, fontSize: 20, color: '#1A2236', margin: '0 0 10px' }}>Monthly Working Sessions</h3>
             <p style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: 14, color: '#6B7FA3', lineHeight: 1.65, margin: '0 0 20px' }}>
               Every <strong style={{color:'#00C9A7'}}>first Wednesday of the month</strong>, the SULO community meets to work through use cases, discuss modeling patterns, and shape the ontology together. All levels welcome.
             </p>
             <a href="https://teams.microsoft.com/l/meetup-join/19%3ameeting_ZDQ0NjY5NmUtNzNkOC00ZGVkLWJlZDEtN2QzN2E5MTFiNDgz%40thread.v2/0?context=%7b%22Tid%22%3a%2263ac4101-dd05-4771-bcd6-2e2a5421e5fa%22%2c%22Oid%22%3a%224edb4e46-4548-4c27-98a6-ef3f6e2a6a88%22%7d" target="_blank" rel="noopener"
-              style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 600, fontSize: 13, color: '#080C1A', background: '#00C9A7', textDecoration: 'none', padding: '10px 20px', borderRadius: 8, display: 'inline-block' }}>
+              style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 600, fontSize: 13, color: '#fff', background: '#00C9A7', textDecoration: 'none', padding: '10px 20px', borderRadius: 8, display: 'inline-block' }}>
               Join on Microsoft Teams →
             </a>
           </div>
-          <div style={{ background: 'rgba(15,21,37,0.8)', border: '1px solid rgba(255,255,255,0.07)', borderRadius: 16, padding: '36px 36px' }}>
+          <div style={{ background: '#FFFFFF', border: '1px solid rgba(0,0,0,0.1)', borderRadius: 16, padding: '36px 36px' }}>
             <div style={{ fontSize: 32, marginBottom: 16 }}>💬</div>
-            <h3 style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 700, fontSize: 20, color: '#E4EAF5', margin: '0 0 10px' }}>Slack Community</h3>
+            <h3 style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 700, fontSize: 20, color: '#1A2236', margin: '0 0 10px' }}>Slack Community</h3>
             <p style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: 14, color: '#6B7FA3', lineHeight: 1.65, margin: '0 0 20px' }}>
               Ask questions, share modeling patterns, and connect with others building with SULO. Active discussion across healthcare, research, and AI communities.
             </p>
@@ -677,14 +671,14 @@ const Community = () => {
               sulotalk.slack.com →
             </a>
           </div>
-          <div style={{ background: 'rgba(15,21,37,0.8)', border: '1px solid rgba(255,255,255,0.07)', borderRadius: 16, padding: '36px 36px' }}>
+          <div style={{ background: '#FFFFFF', border: '1px solid rgba(0,0,0,0.1)', borderRadius: 16, padding: '36px 36px' }}>
             <div style={{ fontSize: 32, marginBottom: 16 }}>🔧</div>
-            <h3 style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 700, fontSize: 20, color: '#E4EAF5', margin: '0 0 10px' }}>Contribute on GitHub</h3>
+            <h3 style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 700, fontSize: 20, color: '#1A2236', margin: '0 0 10px' }}>Contribute on GitHub</h3>
             <p style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: 14, color: '#6B7FA3', lineHeight: 1.65, margin: '0 0 20px' }}>
               Open issues, propose new modeling patterns, submit use cases, or improve the tutorials. SULO is built by the community, for the community.
             </p>
             <a href="https://github.com/AIDAVA-DEV/sulo/issues" target="_blank" rel="noopener"
-              style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 600, fontSize: 13, color: '#E4EAF5', background: 'rgba(255,255,255,0.07)', border: '1px solid rgba(255,255,255,0.12)', textDecoration: 'none', padding: '10px 20px', borderRadius: 8, display: 'inline-block' }}>
+              style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 600, fontSize: 13, color: '#1A2236', background: 'rgba(0,0,0,0.1)', border: '1px solid rgba(0,0,0,0.15)', textDecoration: 'none', padding: '10px 20px', borderRadius: 8, display: 'inline-block' }}>
               Open an Issue
             </a>
           </div>
@@ -701,18 +695,18 @@ const Publications = () => {
     <section id="publications" style={{ padding: '120px 0' }}>
       <div style={sectionStyles}>
         <div style={{ marginBottom: 16 }}><span style={{ fontFamily: 'Space Mono, monospace', fontSize: 11, color: '#00C9A7', letterSpacing: '0.1em', textTransform: 'uppercase' }}>Publication</span></div>
-        <h2 style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 800, fontSize: 'clamp(2rem,4vw,3rem)', color: '#E4EAF5', letterSpacing: '-0.03em', margin: '0 0 48px' }}>Cite SULO.</h2>
-        <div style={{ background: 'rgba(15,21,37,0.8)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 16, padding: '36px 40px', maxWidth: 820 }}>
-          <div style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: 16, color: '#E4EAF5', lineHeight: 1.7, marginBottom: 16 }}>
+        <h2 style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 800, fontSize: 'clamp(2rem,4vw,3rem)', color: '#1A2236', letterSpacing: '-0.03em', margin: '0 0 48px' }}>Cite SULO.</h2>
+        <div style={{ background: '#FFFFFF', border: '1px solid rgba(0,0,0,0.1)', borderRadius: 16, padding: '36px 40px', maxWidth: 820 }}>
+          <div style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: 16, color: '#1A2236', lineHeight: 1.7, marginBottom: 16 }}>
             <strong>Dumontier, M., Çelebi, R., Gilani, K., de Zegher, I., Serafimova, K., Martínez Costa, C., &amp; Schulz, S.</strong>
           </div>
-          <div style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: 15, color: '#8A96B3', lineHeight: 1.7, marginBottom: 8, fontStyle: 'italic' }}>SULO - a simplified upper-level ontology.</div>
-          <div style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: 14, color: '#5A6480', lineHeight: 1.6, marginBottom: 24 }}>
+          <div style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: 15, color: '#6B7FA3', lineHeight: 1.7, marginBottom: 8, fontStyle: 'italic' }}>SULO - a simplified upper-level ontology.</div>
+          <div style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: 14, color: '#4A5568', lineHeight: 1.6, marginBottom: 24 }}>
             Proceedings of the Joint Ontology Workshops (JOWO) — Episode XI: The Sicilian Summer under the Etna, co-located with the 15th International Conference on Formal Ontology in Information Systems (FOIS 2025), September 8–9, 2025, Catania, Italy.
           </div>
           <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
             <a href="https://ceur-ws.org/Vol-3882/jowo-paper-7.pdf" target="_blank" rel="noopener"
-              style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 600, fontSize: 13, color: '#080C1A', background: '#00C9A7', textDecoration: 'none', padding: '9px 18px', borderRadius: 8 }}>
+              style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 600, fontSize: 13, color: '#fff', background: '#00C9A7', textDecoration: 'none', padding: '9px 18px', borderRadius: 8 }}>
               Read the Paper
             </a>
             <button onClick={() => {
@@ -725,11 +719,11 @@ const Publications = () => {
 }`;
               navigator.clipboard.writeText(bib).catch(() => {});
             }}
-              style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 600, fontSize: 13, color: '#E4EAF5', background: 'rgba(255,255,255,0.07)', border: '1px solid rgba(255,255,255,0.12)', padding: '9px 18px', borderRadius: 8, cursor: 'pointer' }}>
+              style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 600, fontSize: 13, color: '#1A2236', background: 'rgba(0,0,0,0.1)', border: '1px solid rgba(0,0,0,0.15)', padding: '9px 18px', borderRadius: 8, cursor: 'pointer' }}>
               Copy BibTeX
             </button>
             <a href="https://aidava-dev.github.io/sulo/index.html" target="_blank" rel="noopener"
-              style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 600, fontSize: 13, color: '#8A96B3', textDecoration: 'none', padding: '9px 18px', borderRadius: 8, border: '1px solid rgba(255,255,255,0.07)', background: 'transparent' }}>
+              style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 600, fontSize: 13, color: '#6B7FA3', textDecoration: 'none', padding: '9px 18px', borderRadius: 8, border: '1px solid rgba(0,0,0,0.1)', background: 'transparent' }}>
               Auto-generated Docs
             </a>
           </div>
@@ -749,25 +743,25 @@ const Download = () => {
     { fmt: 'N-Triples', ext: '.nt', mime: 'application/n-triples', color: '#8B5CF6', desc: 'Streaming & large datasets.' },
   ];
   return (
-    <section id="download" style={{ padding: '120px 0', background: 'linear-gradient(180deg, rgba(8,12,26,0.5) 0%, rgba(0,20,40,0.8) 100%)' }}>
+    <section id="download" style={{ padding: '120px 0', background: 'linear-gradient(180deg, rgba(0,0,0,0.03) 0%, rgba(0,40,100,0.05) 100%)' }}>
       <div style={sectionStyles}>
         <div style={{ marginBottom: 16 }}><span style={{ fontFamily: 'Space Mono, monospace', fontSize: 11, color: '#00C9A7', letterSpacing: '0.1em', textTransform: 'uppercase' }}>Get SULO</span></div>
-        <h2 style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 800, fontSize: 'clamp(2rem,4vw,3rem)', color: '#E4EAF5', letterSpacing: '-0.03em', margin: '0 0 48px' }}>Download the ontology.</h2>
+        <h2 style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 800, fontSize: 'clamp(2rem,4vw,3rem)', color: '#1A2236', letterSpacing: '-0.03em', margin: '0 0 48px' }}>Download the ontology.</h2>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 14, marginBottom: 48 }}>
           {formats.map(f => (
             <a key={f.fmt} href={`https://w3id.org/sulo`} target="_blank" rel="noopener"
-              style={{ textDecoration: 'none', background: 'rgba(15,21,37,0.8)', border: `1px solid ${f.color}25`, borderRadius: 12, padding: '24px 24px', transition: 'all 0.15s', display: 'block' }}
+              style={{ textDecoration: 'none', background: '#FFFFFF', border: `1px solid ${f.color}25`, borderRadius: 12, padding: '24px 24px', transition: 'all 0.15s', display: 'block' }}
               onMouseEnter={e => { e.currentTarget.style.borderColor = f.color + '60'; e.currentTarget.style.transform = 'translateY(-2px)'; }}
               onMouseLeave={e => { e.currentTarget.style.borderColor = f.color + '25'; e.currentTarget.style.transform = 'none'; }}
             >
               <div style={{ fontFamily: 'Space Mono, monospace', fontSize: 18, color: f.color, marginBottom: 10 }}>{f.ext}</div>
-              <div style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 700, fontSize: 16, color: '#E4EAF5', marginBottom: 6 }}>{f.fmt}</div>
-              <div style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: 12, color: '#5A6480' }}>{f.desc}</div>
+              <div style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 700, fontSize: 16, color: '#1A2236', marginBottom: 6 }}>{f.fmt}</div>
+              <div style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: 12, color: '#4A5568' }}>{f.desc}</div>
             </a>
           ))}
         </div>
-        <div style={{ background: 'rgba(0,0,0,0.4)', border: '1px solid rgba(255,255,255,0.07)', borderRadius: 12, padding: '20px 24px', display: 'inline-block' }}>
-          <div style={{ fontFamily: 'Space Mono, monospace', fontSize: 11, color: '#3A4560', marginBottom: 10 }}>CONTENT NEGOTIATION</div>
+        <div style={{ background: 'rgba(0,0,0,0.4)', border: '1px solid rgba(0,0,0,0.1)', borderRadius: 12, padding: '20px 24px', display: 'inline-block' }}>
+          <div style={{ fontFamily: 'Space Mono, monospace', fontSize: 11, color: '#94A3B8', marginBottom: 10 }}>CONTENT NEGOTIATION</div>
           <pre style={{ fontFamily: 'Space Mono, monospace', fontSize: 12, color: '#6B7FA3', margin: 0, lineHeight: 2 }}>
             {`curl -L -H "Accept: text/turtle" https://w3id.org/sulo\ncurl -L -H "Accept: application/ld+json" https://w3id.org/sulo`}
           </pre>
@@ -784,20 +778,20 @@ const Team = () => {
     <section id="team" style={{ padding: '120px 0' }}>
       <div style={sectionStyles}>
         <div style={{ marginBottom: 16 }}><span style={{ fontFamily: 'Space Mono, monospace', fontSize: 11, color: '#00C9A7', letterSpacing: '0.1em', textTransform: 'uppercase' }}>Team</span></div>
-        <h2 style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 800, fontSize: 'clamp(2rem,4vw,3rem)', color: '#E4EAF5', letterSpacing: '-0.03em', margin: '0 0 12px' }}>The people behind SULO.</h2>
+        <h2 style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 800, fontSize: 'clamp(2rem,4vw,3rem)', color: '#1A2236', letterSpacing: '-0.03em', margin: '0 0 12px' }}>The people behind SULO.</h2>
         <p style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: 16, color: '#6B7FA3', margin: '0 0 48px' }}>Supported by the AIDAVA project (GA 101057062), European Union Horizon Europe.</p>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(210px, 1fr))', gap: 14 }}>
           {TEAM.map((m, i) => (
-            <div key={m.name} style={{ background: 'rgba(15,21,37,0.7)', border: '1px solid rgba(255,255,255,0.06)', borderRadius: 12, padding: '22px 24px', transition: 'border-color 0.15s' }}
-              onMouseEnter={e => e.currentTarget.style.borderColor = 'rgba(255,255,255,0.14)'}
-              onMouseLeave={e => e.currentTarget.style.borderColor = 'rgba(255,255,255,0.06)'}
+            <div key={m.name} style={{ background: '#FFFFFF', border: '1px solid rgba(0,0,0,0.08)', borderRadius: 12, padding: '22px 24px', transition: 'border-color 0.15s' }}
+              onMouseEnter={e => e.currentTarget.style.borderColor = 'rgba(0,0,0,0.18)'}
+              onMouseLeave={e => e.currentTarget.style.borderColor = 'rgba(0,0,0,0.08)'}
             >
               <div style={{ width: 44, height: 44, borderRadius: 10, background: `hsl(${i * 60 + 160}, 55%, 22%)`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'Space Grotesk, sans-serif', fontWeight: 800, fontSize: 16, color: `hsl(${i * 60 + 160}, 75%, 65%)`, marginBottom: 14 }}>
                 {m.name.split(' ').map(n => n[0]).slice(0,2).join('')}
               </div>
-              <div style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 700, fontSize: 14, color: '#E4EAF5', marginBottom: 3 }}>{m.name}</div>
-              <div style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: 12, color: '#5A6480', marginBottom: 3 }}>{m.affil}</div>
-              <div style={{ fontFamily: 'Space Mono, monospace', fontSize: 11, color: '#3A4560', marginBottom: 10 }}>{m.role}</div>
+              <div style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 700, fontSize: 14, color: '#1A2236', marginBottom: 3 }}>{m.name}</div>
+              <div style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: 12, color: '#4A5568', marginBottom: 3 }}>{m.affil}</div>
+              <div style={{ fontFamily: 'Space Mono, monospace', fontSize: 11, color: '#94A3B8', marginBottom: 10 }}>{m.role}</div>
               {m.orcid && (
                 <a href={m.url} target="_blank" rel="noopener"
                   style={{ display: 'inline-flex', alignItems: 'center', gap: 5, textDecoration: 'none', fontFamily: 'Space Mono, monospace', fontSize: 10, color: '#00C9A7', background: 'rgba(0,201,167,0.08)', border: '1px solid rgba(0,201,167,0.2)', padding: '3px 8px', borderRadius: 4, transition: 'background 0.15s' }}
@@ -818,17 +812,17 @@ const Team = () => {
 
 // ---- FOOTER ----
 const Footer = () => (
-  <footer style={{ padding: '48px clamp(1rem,5vw,3rem)', borderTop: '1px solid rgba(255,255,255,0.06)', background: 'rgba(4,8,16,0.8)' }}>
+  <footer style={{ padding: '48px clamp(1rem,5vw,3rem)', borderTop: '1px solid rgba(0,0,0,0.08)', background: 'rgba(247,249,252,0.9)' }}>
     <div style={{ maxWidth: 1160, margin: '0 auto', display: 'flex', flexWrap: 'wrap', gap: 24, alignItems: 'center', justifyContent: 'space-between' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-        <span style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 700, fontSize: 16, color: '#E4EAF5' }}>SULO</span>
-        <span style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: 13, color: '#3A4560' }}>Simplified Upper Level Ontology · CC0 License</span>
+        <span style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 700, fontSize: 16, color: '#1A2236' }}>SULO</span>
+        <span style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: 13, color: '#94A3B8' }}>Simplified Upper Level Ontology · CC0 License</span>
       </div>
       <div style={{ display: 'flex', gap: 24, flexWrap: 'wrap' }}>
         {[['GitHub','https://github.com/AIDAVA-DEV/sulo'],['Tutorials','https://github.com/MaastrichtU-IDS/sulo-tutorial'],['Docs','https://aidava-dev.github.io/sulo/'],['Paper','https://ceur-ws.org/Vol-3882/jowo-paper-7.pdf']].map(([l,h]) => (
-          <a key={l} href={h} target="_blank" rel="noopener" style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: 13, color: '#5A6480', textDecoration: 'none' }}
-            onMouseEnter={e => e.currentTarget.style.color = '#E4EAF5'}
-            onMouseLeave={e => e.currentTarget.style.color = '#5A6480'}
+          <a key={l} href={h} target="_blank" rel="noopener" style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: 13, color: '#4A5568', textDecoration: 'none' }}
+            onMouseEnter={e => e.currentTarget.style.color = '#1A2236'}
+            onMouseLeave={e => e.currentTarget.style.color = '#4A5568'}
           >{l}</a>
         ))}
       </div>

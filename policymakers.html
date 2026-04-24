@@ -6,119 +6,7 @@
   <title>SULO — For Policymakers</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body { background: #06090F; color: #E0E6F2; font-family: 'Space Grotesk', sans-serif; -webkit-font-smoothing: antialiased; }
-    ::-webkit-scrollbar { width: 5px; }
-    ::-webkit-scrollbar-track { background: #06090F; }
-    ::-webkit-scrollbar-thumb { background: #1C2740; border-radius: 3px; }
-    a { color: inherit; }
-
-    /* ---- LAYOUT ---- */
-    .container { max-width: 1100px; margin: 0 auto; padding: 0 clamp(1.25rem, 5vw, 3rem); }
-    section { padding: 100px 0; }
-    section + section { border-top: 1px solid rgba(255,255,255,0.05); }
-
-    /* ---- NAV ---- */
-    nav {
-      position: sticky; top: 0; z-index: 100;
-      background: rgba(6,9,15,0.92); backdrop-filter: blur(16px);
-      border-bottom: 1px solid rgba(255,255,255,0.06);
-      padding: 0 clamp(1.25rem,5vw,3rem);
-    }
-    .nav-inner { max-width: 1100px; margin: 0 auto; height: 60px; display: flex; align-items: center; gap: 20px; }
-    .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; margin-right: auto; }
-    .nav-logo-badge { width: 28px; height: 28px; border-radius: 7px; background: linear-gradient(135deg,#00C9A7,#0087FF); display: flex; align-items: center; justify-content: center; font-family: 'Space Mono',monospace; font-weight: 700; font-size: 13px; color: #fff; }
-    .nav-logo-text { font-weight: 700; font-size: 17px; color: #E0E6F2; letter-spacing: -0.02em; }
-    .nav-tag { font-family: 'Space Mono',monospace; font-size: 9px; color: #D97B4F; background: rgba(217,123,79,0.12); border: 1px solid rgba(217,123,79,0.3); padding: 2px 8px; border-radius: 4px; letter-spacing: 0.06em; }
-    .nav-link { font-size: 13px; font-weight: 500; color: #6B7FA3; text-decoration: none; padding: 6px 12px; border-radius: 6px; transition: color 0.15s, background 0.15s; }
-    .nav-link:hover { color: #E0E6F2; background: rgba(255,255,255,0.05); }
-    .nav-cta { font-size: 13px; font-weight: 700; color: #06090F; background: linear-gradient(135deg,#00C9A7,#00A0FF); padding: 7px 18px; border-radius: 8px; text-decoration: none; transition: opacity 0.15s; }
-    .nav-cta:hover { opacity: 0.85; }
-
-    /* ---- HERO ---- */
-    .hero { padding: 100px 0 80px; position: relative; overflow: hidden; background: radial-gradient(ellipse 90% 60% at 50% -10%, rgba(0,120,255,0.08) 0%, transparent 65%); }
-    .hero-eyebrow { display: inline-flex; align-items: center; gap: 8px; background: rgba(217,123,79,0.1); border: 1px solid rgba(217,123,79,0.25); border-radius: 20px; padding: 5px 14px; margin-bottom: 28px; }
-    .hero-eyebrow-dot { width: 6px; height: 6px; border-radius: 50%; background: #D97B4F; box-shadow: 0 0 8px #D97B4F; }
-    .hero-eyebrow-text { font-family: 'Space Mono',monospace; font-size: 11px; color: #D97B4F; letter-spacing: 0.07em; }
-    .hero-h1 { font-size: clamp(2.4rem, 5.5vw, 4.2rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.04em; color: #E0E6F2; max-width: 780px; margin-bottom: 24px; }
-    .hero-h1 span { background: linear-gradient(90deg,#00C9A7 0%,#0087FF 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .hero-sub { font-size: clamp(1rem, 1.8vw, 1.15rem); color: #6B7FA3; line-height: 1.7; max-width: 580px; margin-bottom: 48px; }
-    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 72px; }
-    .btn-primary { font-weight: 700; font-size: 14px; color: #06090F; background: linear-gradient(135deg,#00C9A7,#00A0FF); text-decoration: none; padding: 12px 26px; border-radius: 10px; box-shadow: 0 4px 20px rgba(0,201,167,0.25); transition: transform 0.15s, box-shadow 0.15s; display: inline-block; }
-    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 8px 28px rgba(0,201,167,0.35); }
-    .btn-secondary { font-weight: 600; font-size: 14px; color: #E0E6F2; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); text-decoration: none; padding: 12px 26px; border-radius: 10px; transition: background 0.15s; display: inline-block; }
-    .btn-secondary:hover { background: rgba(255,255,255,0.1); }
-    .hero-stats { display: flex; gap: 48px; flex-wrap: wrap; }
-    .hero-stat-val { font-size: 26px; font-weight: 800; color: #E0E6F2; letter-spacing: -0.03em; }
-    .hero-stat-lbl { font-size: 13px; color: #3D4E6B; margin-top: 2px; }
-
-    /* ---- PULL QUOTE ---- */
-    .pull-quote { background: linear-gradient(135deg, rgba(0,201,167,0.06) 0%, rgba(0,135,255,0.04) 100%); border-left: 3px solid #00C9A7; border-radius: 0 14px 14px 0; padding: 28px 36px; margin: 0 0 80px; }
-    .pull-quote p { font-size: clamp(1.1rem, 2vw, 1.35rem); font-weight: 600; color: #E0E6F2; line-height: 1.55; letter-spacing: -0.01em; }
-
-    /* ---- SECTION LABELS ---- */
-    .section-label { font-family: 'Space Mono',monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 16px; }
-    .section-h2 { font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 800; color: #E0E6F2; letter-spacing: -0.03em; margin-bottom: 16px; line-height: 1.1; }
-    .section-lead { font-size: 17px; color: #6B7FA3; line-height: 1.7; max-width: 600px; margin-bottom: 56px; }
-
-    /* ---- PROBLEM GRID ---- */
-    .problem-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2px; background: rgba(255,255,255,0.04); border-radius: 16px; overflow: hidden; }
-    .problem-cell { background: rgba(6,9,15,0.9); padding: 32px 28px; }
-    .problem-icon { font-size: 28px; margin-bottom: 14px; }
-    .problem-title { font-weight: 700; font-size: 16px; color: #E0E6F2; margin-bottom: 8px; }
-    .problem-body { font-size: 14px; color: #4D5E7A; line-height: 1.65; }
-
-    /* ---- SOLUTION TILES ---- */
-    .solution-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
-    .solution-tile { background: rgba(12,18,32,0.8); border: 1px solid rgba(255,255,255,0.07); border-radius: 14px; padding: 28px 28px; }
-    .solution-tile-num { font-family: 'Space Mono',monospace; font-size: 11px; color: #2A3A54; margin-bottom: 14px; }
-    .solution-tile-title { font-weight: 700; font-size: 17px; color: #E0E6F2; margin-bottom: 8px; }
-    .solution-tile-body { font-size: 14px; color: #4D5E7A; line-height: 1.65; }
-
-    /* ---- POLICY SECTION ---- */
-    .policy-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-    @media (max-width: 700px) { .policy-grid { grid-template-columns: 1fr; } }
-    .policy-card { border-radius: 14px; padding: 32px 32px; text-decoration: none; display: block; transition: transform 0.15s; }
-    .policy-card:hover { transform: translateY(-2px); }
-    .policy-card-flag { font-family: 'Space Mono',monospace; font-size: 10px; letter-spacing: 0.1em; margin-bottom: 14px; padding: 3px 10px; border-radius: 4px; display: inline-block; }
-    .policy-card-title { font-weight: 700; font-size: 20px; color: #E0E6F2; margin-bottom: 10px; line-height: 1.25; }
-    .policy-card-body { font-size: 14px; line-height: 1.65; margin-bottom: 20px; }
-    .policy-card-link { font-size: 13px; font-weight: 600; }
-
-    /* ---- IMPACT TABLE ---- */
-    .impact-table { width: 100%; border-collapse: collapse; margin-top: 48px; }
-    .impact-table th { font-family: 'Space Mono',monospace; font-size: 10px; color: #2A3A54; letter-spacing: 0.08em; text-align: left; padding: 10px 16px; border-bottom: 1px solid rgba(255,255,255,0.06); }
-    .impact-table td { font-size: 14px; padding: 16px 16px; border-bottom: 1px solid rgba(255,255,255,0.04); vertical-align: top; }
-    .impact-table tr:last-child td { border-bottom: none; }
-    .impact-table tr:hover td { background: rgba(255,255,255,0.02); }
-    .status-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
-
-    /* ---- COMMUNITY ---- */
-    .community-box { background: rgba(12,18,32,0.8); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 40px 44px; display: flex; flex-wrap: wrap; gap: 40px; align-items: center; justify-content: space-between; }
-    .community-info h3 { font-size: 22px; font-weight: 700; color: #E0E6F2; margin-bottom: 10px; }
-    .community-info p { font-size: 15px; color: #4D5E7A; line-height: 1.65; max-width: 480px; }
-    .community-ctas { display: flex; flex-direction: column; gap: 10px; flex-shrink: 0; }
-
-    /* ---- FUNDING ---- */
-    .funding-bar { background: rgba(12,18,32,0.6); border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 20px 28px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
-    .funding-flag { display: flex; gap: 4px; }
-    .eu-blue { background: #003399; }
-    .eu-gold { background: #FFCC00; }
-
-    /* ---- FOOTER ---- */
-    .page-footer { padding: 40px 0; border-top: 1px solid rgba(255,255,255,0.05); display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between; }
-    .footer-links { display: flex; gap: 20px; flex-wrap: wrap; }
-    .footer-links a { font-size: 13px; color: #3D4E6B; text-decoration: none; transition: color 0.15s; }
-    .footer-links a:hover { color: #E0E6F2; }
-
-    @media print {
-      body { background: white; color: #111; }
-      nav { display: none; }
-      .btn-primary, .btn-secondary { border: 1px solid #333; color: #111; background: none; }
-    }
-  </style>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 
@@ -205,46 +93,46 @@
 
     <!-- Visual comparison -->
     <div style="margin-top:48px; display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; align-items:start;">
-      <div style="background:rgba(217,123,79,0.05); border:1px solid rgba(217,123,79,0.2); border-radius:14px; padding:28px 28px;">
+      <div style="background:rgba(217,123,79,0.06); border:1px solid rgba(217,123,79,0.2); border-radius:14px; padding:28px 28px;">
         <div style="font-family:'Space Mono',monospace; font-size:10px; color:#D97B4F; letter-spacing:0.08em; margin-bottom:16px;">WITHOUT SULO</div>
         <div style="display:flex; flex-direction:column; gap:10px;">
-          <div style="background:rgba(0,0,0,0.3); border-radius:8px; padding:14px 16px;">
-            <div style="font-family:'Space Mono',monospace; font-size:10px; color:#3D4E6B; margin-bottom:6px;">FHIR</div>
-            <code style="font-family:'Space Mono',monospace; font-size:11px; color:#8A9AB8;">MedicationAdministration.subject</code>
+          <div style="background:rgba(0,0,0,0.05); border-radius:8px; padding:14px 16px;">
+            <div style="font-family:'Space Mono',monospace; font-size:10px; color:#6B7FA3; margin-bottom:6px;">FHIR</div>
+            <code style="font-family:'Space Mono',monospace; font-size:11px; color:#475569;">MedicationAdministration.subject</code>
           </div>
-          <div style="background:rgba(0,0,0,0.3); border-radius:8px; padding:14px 16px;">
-            <div style="font-family:'Space Mono',monospace; font-size:10px; color:#3D4E6B; margin-bottom:6px;">OMOP</div>
-            <code style="font-family:'Space Mono',monospace; font-size:11px; color:#8A9AB8;">drug_exposure(person_id=123)</code>
+          <div style="background:rgba(0,0,0,0.05); border-radius:8px; padding:14px 16px;">
+            <div style="font-family:'Space Mono',monospace; font-size:10px; color:#6B7FA3; margin-bottom:6px;">OMOP</div>
+            <code style="font-family:'Space Mono',monospace; font-size:11px; color:#475569;">drug_exposure(person_id=123)</code>
           </div>
-          <div style="background:rgba(0,0,0,0.3); border-radius:8px; padding:14px 16px;">
-            <div style="font-family:'Space Mono',monospace; font-size:10px; color:#3D4E6B; margin-bottom:6px;">SPHN</div>
-            <code style="font-family:'Space Mono',monospace; font-size:11px; color:#8A9AB8;">sphn:hasAdministeredDrug</code>
+          <div style="background:rgba(0,0,0,0.05); border-radius:8px; padding:14px 16px;">
+            <div style="font-family:'Space Mono',monospace; font-size:10px; color:#6B7FA3; margin-bottom:6px;">SPHN</div>
+            <code style="font-family:'Space Mono',monospace; font-size:11px; color:#475569;">sphn:hasAdministeredDrug</code>
           </div>
         </div>
-        <div style="margin-top:14px; font-size:13px; color:#3D4E6B; line-height:1.5;">Three vocabularies. Same fact. Machines can't align them automatically.</div>
+        <div style="margin-top:14px; font-size:13px; color:#6B7FA3; line-height:1.5;">Three vocabularies. Same fact. Machines can't align them automatically.</div>
       </div>
-      <div style="background:rgba(0,201,167,0.04); border:1px solid rgba(0,201,167,0.18); border-radius:14px; padding:28px 28px;">
+      <div style="background:rgba(0,201,167,0.05); border:1px solid rgba(0,201,167,0.2); border-radius:14px; padding:28px 28px;">
         <div style="font-family:'Space Mono',monospace; font-size:10px; color:#00C9A7; letter-spacing:0.08em; margin-bottom:16px;">WITH SULO</div>
-        <div style="background:rgba(0,0,0,0.3); border-radius:8px; padding:18px 20px; margin-bottom:14px;">
-          <pre style="font-family:'Space Mono',monospace; font-size:11px; color:#8A9AB8; line-height:1.9; margin:0;">:DrugAdmin a <span style="color:#F59E0B">sulo:Process</span> ;
-  sulo:hasParticipant :<span style="color:#34D399">InputRole</span> ;
-  sulo:hasParticipant :<span style="color:#6EE7B7">OutputRole</span> .
+        <div style="background:rgba(0,0,0,0.04); border-radius:8px; padding:18px 20px; margin-bottom:14px;">
+          <pre style="font-family:'Space Mono',monospace; font-size:11px; color:#334155; line-height:1.9; margin:0;">:DrugAdmin a <span style="color:#D97706">sulo:Process</span> ;
+  sulo:hasParticipant :<span style="color:#059669">InputRole</span> ;
+  sulo:hasParticipant :<span style="color:#0D9488">OutputRole</span> .
 
-<span style="color:#3A4560"># PRO pattern — role bearers</span>
-:<span style="color:#34D399">InputRole</span> a sulo:<span style="color:#34D399">Role</span> .
-:<span style="color:#3B82F6">Patient</span> sulo:hasFeature :<span style="color:#34D399">InputRole</span> .
+<span style="color:#94A3B8"># PRO pattern — role bearers</span>
+:<span style="color:#059669">InputRole</span> a sulo:<span style="color:#059669">Role</span> .
+:<span style="color:#2563EB">Patient</span> sulo:hasFeature :<span style="color:#059669">InputRole</span> .
 
-:<span style="color:#06B6D4">PrescriptionNote</span> a sulo:<span style="color:#06B6D4">InformationObject</span> ;
-  sulo:hasFeature :<span style="color:#6EE7B7">OutputRole</span> ;
+:<span style="color:#0891B2">PrescriptionNote</span> a sulo:<span style="color:#0891B2">InformationObject</span> ;
+  sulo:hasFeature :<span style="color:#0D9488">OutputRole</span> ;
   sulo:refersTo :<span style="color:#10B981">AmoxicillinAdminCondition</span> .
-:<span style="color:#6EE7B7">OutputRole</span> a sulo:<span style="color:#6EE7B7">Role</span> .
+:<span style="color:#0D9488">OutputRole</span> a sulo:<span style="color:#0D9488">Role</span> .
 :<span style="color:#10B981">AmoxicillinAdminCondition</span> a sulo:<span style="color:#10B981">Feature</span> ;
   owl:sameAs rxnorm:723 .
 
-<span style="color:#3A4560"># inferred: DrugAdmin hasParticipant Patient</span>
-<span style="color:#3A4560"># via hasParticipant ∘ isFeatureOf⁻¹ → hasParticipant</span></pre>
+<span style="color:#94A3B8"># inferred: DrugAdmin hasParticipant Patient</span>
+<span style="color:#94A3B8"># via hasParticipant ∘ isFeatureOf⁻¹ → hasParticipant</span></pre>
         </div>
-        <div style="font-size:13px; color:#4D6A5A; line-height:1.5;">One shared pattern. Any standard can map to it. Machines reason consistently.</div>
+        <div style="font-size:13px; color:#0D7A5F; line-height:1.5;">One shared pattern. Any standard can map to it. Machines reason consistently.</div>
       </div>
     </div>
   </div>
@@ -293,24 +181,24 @@
       </thead>
       <tbody>
         <tr>
-          <td style="color:#E0E6F2; font-weight:600;">Cross-institutional data sharing</td>
-          <td style="color:#4D5E7A;">Custom mappings per partner pair<br/><span style="font-size:12px;">Months of engineering per integration</span></td>
-          <td style="color:#4D7A6A;"><span class="status-dot" style="background:#00C9A7;"></span>Map once to SULO<br/><span style="font-size:12px;">Reuse across all SULO-aligned partners</span></td>
+          <td style="color:#1A2236; font-weight:600;">Cross-institutional data sharing</td>
+          <td style="color:#4A5568;">Custom mappings per partner pair<br/><span style="font-size:12px;">Months of engineering per integration</span></td>
+          <td style="color:#0D7A5F;"><span class="status-dot" style="background:#00C9A7;"></span>Map once to SULO<br/><span style="font-size:12px;">Reuse across all SULO-aligned partners</span></td>
         </tr>
         <tr>
-          <td style="color:#E0E6F2; font-weight:600;">AI training across hospitals</td>
-          <td style="color:#4D5E7A;">Inconsistent input → brittle models<br/><span style="font-size:12px;">Poor generalization, limited trust</span></td>
-          <td style="color:#4D7A6A;"><span class="status-dot" style="background:#00C9A7;"></span>Consistent semantic structure<br/><span style="font-size:12px;">Robust, explainable, cross-site AI</span></td>
+          <td style="color:#1A2236; font-weight:600;">AI training across hospitals</td>
+          <td style="color:#4A5568;">Inconsistent input → brittle models<br/><span style="font-size:12px;">Poor generalization, limited trust</span></td>
+          <td style="color:#0D7A5F;"><span class="status-dot" style="background:#00C9A7;"></span>Consistent semantic structure<br/><span style="font-size:12px;">Robust, explainable, cross-site AI</span></td>
         </tr>
         <tr>
-          <td style="color:#E0E6F2; font-weight:600;">Regulatory reporting & audit</td>
-          <td style="color:#4D5E7A;">Manual reconciliation of formats<br/><span style="font-size:12px;">Error-prone, expensive</span></td>
-          <td style="color:#4D7A6A;"><span class="status-dot" style="background:#00C9A7;"></span>Automated validation<br/><span style="font-size:12px;">Consistent, traceable, machine-verifiable</span></td>
+          <td style="color:#1A2236; font-weight:600;">Regulatory reporting & audit</td>
+          <td style="color:#4A5568;">Manual reconciliation of formats<br/><span style="font-size:12px;">Error-prone, expensive</span></td>
+          <td style="color:#0D7A5F;"><span class="status-dot" style="background:#00C9A7;"></span>Automated validation<br/><span style="font-size:12px;">Consistent, traceable, machine-verifiable</span></td>
         </tr>
         <tr>
-          <td style="color:#E0E6F2; font-weight:600;">Secondary use of health data</td>
-          <td style="color:#4D5E7A;">Data silos limit research scope<br/><span style="font-size:12px;">Reuse requires re-engineering</span></td>
-          <td style="color:#4D7A6A;"><span class="status-dot" style="background:#00C9A7;"></span>Semantically FAIR data<br/><span style="font-size:12px;">Findable, accessible, interoperable, reusable</span></td>
+          <td style="color:#1A2236; font-weight:600;">Secondary use of health data</td>
+          <td style="color:#4A5568;">Data silos limit research scope<br/><span style="font-size:12px;">Reuse requires re-engineering</span></td>
+          <td style="color:#0D7A5F;"><span class="status-dot" style="background:#00C9A7;"></span>Semantically FAIR data<br/><span style="font-size:12px;">Findable, accessible, interoperable, reusable</span></td>
         </tr>
       </tbody>
     </table>
@@ -318,7 +206,7 @@
 </section>
 
 <!-- EU POLICY -->
-<section id="policy" style="background:rgba(6,9,20,0.7);">
+<section id="policy" style="background:rgba(0,80,200,0.03);">
   <div class="container">
     <div class="section-label" style="color:#3B82F6;">EU Policy Alignment</div>
     <h2 class="section-h2">Built for Europe's data strategy.</h2>
@@ -329,10 +217,10 @@
     <div class="policy-grid">
       <!-- EHDS card -->
       <a href="https://health.ec.europa.eu/ehealth-digital-health-and-care/european-health-data-space-regulation-ehds_en" target="_blank" rel="noopener"
-        class="policy-card" style="background:linear-gradient(135deg,rgba(59,130,246,0.08) 0%,rgba(6,182,212,0.06) 100%); border:1px solid rgba(59,130,246,0.2);">
+        class="policy-card" style="background:linear-gradient(135deg,rgba(59,130,246,0.07) 0%,rgba(6,182,212,0.05) 100%); border:1px solid rgba(59,130,246,0.2);">
         <div class="policy-card-flag" style="color:#3B82F6; background:rgba(59,130,246,0.1); border:1px solid rgba(59,130,246,0.25);">EUROPEAN HEALTH DATA SPACE · EHDS</div>
         <div class="policy-card-title">The EHDS mandates cross-border health data access.</div>
-        <div class="policy-card-body" style="color:#4D6080;">
+        <div class="policy-card-body" style="color:#4A5568;">
           The EHDS Regulation requires Member States to enable secondary use of electronic health data across borders for research, policy, and public health. This only works if data from different EHR systems, registries, and hospital networks carries the same meaning.
           <br/><br/>
           SULO provides the semantic alignment layer the EHDS needs: a common vocabulary that maps FHIR, OMOP, SPHN, and other national standards to a shared ontological foundation — without replacing them.
@@ -342,10 +230,10 @@
 
       <!-- Data Spaces card -->
       <a href="https://digital-strategy.ec.europa.eu/en/policies/data-spaces" target="_blank" rel="noopener"
-        class="policy-card" style="background:linear-gradient(135deg,rgba(0,201,167,0.07) 0%,rgba(0,135,255,0.05) 100%); border:1px solid rgba(0,201,167,0.2);">
+        class="policy-card" style="background:linear-gradient(135deg,rgba(0,201,167,0.06) 0%,rgba(0,135,255,0.04) 100%); border:1px solid rgba(0,201,167,0.2);">
         <div class="policy-card-flag" style="color:#00C9A7; background:rgba(0,201,167,0.1); border:1px solid rgba(0,201,167,0.25);">EUROPEAN DATA SPACES · DIGITAL STRATEGY</div>
         <div class="policy-card-title">Data Spaces require machine-understandable semantics.</div>
-        <div class="policy-card-body" style="color:#3D6456;">
+        <div class="policy-card-body" style="color:#4A5568;">
           The European data space strategy (health, mobility, agriculture, energy, and others) requires that data shared across space boundaries is not just technically interoperable but <em>semantically</em> interoperable — machines must understand what the data means, not just its format.
           <br/><br/>
           SULO is precisely the kind of lightweight, domain-agnostic ontology that data space connectors need to attach meaning to the data they exchange.
@@ -355,24 +243,24 @@
     </div>
 
     <!-- Alignment summary -->
-    <div style="margin-top:32px; background:rgba(12,18,32,0.8); border:1px solid rgba(255,255,255,0.07); border-radius:14px; padding:32px 36px;">
-      <div style="font-family:'Space Mono',monospace; font-size:10px; color:#2A3A54; letter-spacing:0.08em; margin-bottom:20px;">HOW SULO SUPPORTS EU DATA GOALS</div>
+    <div style="margin-top:32px; background:#FFFFFF; border:1px solid rgba(0,0,0,0.1); border-radius:14px; padding:32px 36px;">
+      <div style="font-family:'Space Mono',monospace; font-size:10px; color:#8896B0; letter-spacing:0.08em; margin-bottom:20px;">HOW SULO SUPPORTS EU DATA GOALS</div>
       <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:24px;">
         <div>
-          <div style="font-weight:700; font-size:14px; color:#E0E6F2; margin-bottom:6px;">FAIR Data Principles</div>
-          <div style="font-size:13px; color:#4D5E7A; line-height:1.6;">SULO-aligned data is Findable, Accessible, Interoperable, and Reusable — the FAIR principles the EU mandates for funded research data.</div>
+          <div style="font-weight:700; font-size:14px; color:#1A2236; margin-bottom:6px;">FAIR Data Principles</div>
+          <div style="font-size:13px; color:#4A5568; line-height:1.6;">SULO-aligned data is Findable, Accessible, Interoperable, and Reusable — the FAIR principles the EU mandates for funded research data.</div>
         </div>
         <div>
-          <div style="font-weight:700; font-size:14px; color:#E0E6F2; margin-bottom:6px;">GDPR & Data Governance Act</div>
-          <div style="font-size:13px; color:#4D5E7A; line-height:1.6;">Formal semantics support data lineage and provenance tracking — making it easier to demonstrate compliance with processing constraints.</div>
+          <div style="font-weight:700; font-size:14px; color:#1A2236; margin-bottom:6px;">GDPR & Data Governance Act</div>
+          <div style="font-size:13px; color:#4A5568; line-height:1.6;">Formal semantics support data lineage and provenance tracking — making it easier to demonstrate compliance with processing constraints.</div>
         </div>
         <div>
-          <div style="font-weight:700; font-size:14px; color:#E0E6F2; margin-bottom:6px;">AI Act Transparency</div>
-          <div style="font-size:13px; color:#4D5E7A; line-height:1.6;">AI systems trained on SULO-structured data can more easily explain their reasoning — supporting the explainability requirements of the AI Act.</div>
+          <div style="font-weight:700; font-size:14px; color:#1A2236; margin-bottom:6px;">AI Act Transparency</div>
+          <div style="font-size:13px; color:#4A5568; line-height:1.6;">AI systems trained on SULO-structured data can more easily explain their reasoning — supporting the explainability requirements of the AI Act.</div>
         </div>
         <div>
-          <div style="font-weight:700; font-size:14px; color:#E0E6F2; margin-bottom:6px;">Digital Health Priority</div>
-          <div style="font-size:13px; color:#4D5E7A; line-height:1.6;">SULO is developed under the EU Horizon AIDAVA project, directly addressing the EU's digital health and AI-in-health strategic priorities.</div>
+          <div style="font-weight:700; font-size:14px; color:#1A2236; margin-bottom:6px;">Digital Health Priority</div>
+          <div style="font-size:13px; color:#4A5568; line-height:1.6;">SULO is developed under the EU Horizon AIDAVA project, directly addressing the EU's digital health and AI-in-health strategic priorities.</div>
         </div>
       </div>
     </div>
@@ -389,15 +277,15 @@
     <div class="community-box">
       <div class="community-info">
         <h3>Monthly working sessions</h3>
-        <p>Every <strong style="color:#E0E6F2;">first Wednesday of the month</strong>, the SULO community convenes to work through modeling challenges, validate use cases, and evolve the ontology. Participation is open to institutions, researchers, clinicians, and policy experts.</p>
+        <p>Every <strong style="color:#1A2236;">first Wednesday of the month</strong>, the SULO community convenes to work through modeling challenges, validate use cases, and evolve the ontology. Participation is open to institutions, researchers, clinicians, and policy experts.</p>
         <div style="margin-top:20px; display:flex; gap:24px; flex-wrap:wrap;">
           <div>
-            <div style="font-family:'Space Mono',monospace; font-size:10px; color:#2A3A54; margin-bottom:4px;">SLACK</div>
+            <div style="font-family:'Space Mono',monospace; font-size:10px; color:#8896B0; margin-bottom:4px;">SLACK</div>
             <a href="https://sulotalk.slack.com" target="_blank" rel="noopener" style="font-size:14px; color:#00C9A7; text-decoration:none;">sulotalk.slack.com</a>
           </div>
           <div>
-            <div style="font-family:'Space Mono',monospace; font-size:10px; color:#2A3A54; margin-bottom:4px;">CODE & ISSUES</div>
-            <a href="https://github.com/AIDAVA-DEV/sulo" target="_blank" rel="noopener" style="font-size:14px; color:#E0E6F2; text-decoration:none;">github.com/AIDAVA-DEV/sulo</a>
+            <div style="font-family:'Space Mono',monospace; font-size:10px; color:#8896B0; margin-bottom:4px;">CODE & ISSUES</div>
+            <a href="https://github.com/AIDAVA-DEV/sulo" target="_blank" rel="noopener" style="font-size:14px; color:#1A2236; text-decoration:none;">github.com/AIDAVA-DEV/sulo</a>
           </div>
         </div>
       </div>
@@ -409,28 +297,15 @@
 
     <!-- Team -->
     <div style="margin-top:48px;">
-      <div style="font-family:'Space Mono',monospace; font-size:10px; color:#2A3A54; letter-spacing:0.08em; margin-bottom:20px;">CORE TEAM · Supported by EU Horizon AIDAVA (GA 101057062)</div>
-      <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:12px;">
-        ${[
-          ['Michel Dumontier','Maastricht U.','PI','0000-0003-4727-9435'],
-          ['Remzi Çelebi','Maastricht U.','Ontology Engineering','0000-0001-7769-4272'],
-          ['Isabelle de Zegher','AIDAVA','Domain Expert','0000-0003-4514-7578'],
-          ['Catalina Martínez Costa','Med. Univ. Graz','Clinical Informatics','0000-0003-1857-1744'],
-          ['Stefan Schulz','Med. Univ. Graz','Biomedical Ontology','0000-0001-7222-3287'],
-        ].map(([name, affil, role, orcid]) => `
-          <div style="background:rgba(12,18,32,0.7); border:1px solid rgba(255,255,255,0.06); border-radius:10px; padding:16px 18px;">
-            <div style="font-weight:700; font-size:13px; color:#E0E6F2; margin-bottom:3px;">${name}</div>
-            <div style="font-size:12px; color:#3D4E6B; margin-bottom:6px;">${affil} · ${role}</div>
-            <a href="https://orcid.org/${orcid}" target="_blank" rel="noopener" style="font-family:'Space Mono',monospace; font-size:10px; color:#00C9A7; text-decoration:none;">${orcid}</a>
-          </div>`).join('')}
-      </div>
+      <div style="font-family:'Space Mono',monospace; font-size:10px; color:#8896B0; letter-spacing:0.08em; margin-bottom:20px;">CORE TEAM · Supported by EU Horizon AIDAVA (GA 101057062)</div>
+      <div id="team-grid" style="display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:12px;"></div>
     </div>
 
     <!-- Funding -->
     <div style="margin-top:40px;" class="funding-bar">
       <div style="display:flex; align-items:center; gap:10px;">
         <div style="background:#003399; width:28px; height:20px; border-radius:3px; display:flex; align-items:center; justify-content:center; font-size:10px;">🇪🇺</div>
-        <div style="font-size:13px; color:#4D5E7A; line-height:1.5;">This work is supported by the <strong style="color:#E0E6F2;">AIDAVA project</strong> (Grant Agreement 101057062), part of the European Union's Horizon Europe research and innovation programme.</div>
+        <div style="font-size:13px; color:#4A5568; line-height:1.5;">This work is supported by the <strong style="color:#1A2236;">AIDAVA project</strong> (Grant Agreement 101057062), part of the European Union's Horizon Europe research and innovation programme.</div>
       </div>
       <a href="https://aidava.eu" target="_blank" rel="noopener" style="font-size:13px; color:#3B82F6; text-decoration:none; white-space:nowrap;">aidava.eu ↗</a>
     </div>
@@ -440,7 +315,7 @@
 <!-- FOOTER -->
 <div class="container">
   <footer class="page-footer">
-    <div style="font-size:13px; color:#2A3A54;">SULO v0.2.4 · CC0 License · <a href="https://w3id.org/sulo" target="_blank" style="color:#3D4E6B; text-decoration:none;">w3id.org/sulo</a></div>
+    <div style="font-size:13px; color:#6B7FA3;">SULO v0.2.4 · CC0 License · <a href="https://w3id.org/sulo" target="_blank" style="color:#8896B0; text-decoration:none;">w3id.org/sulo</a></div>
     <div class="footer-links">
       <a href="index.html">Technical Site</a>
       <a href="https://github.com/AIDAVA-DEV/sulo" target="_blank" rel="noopener">GitHub</a>
@@ -451,5 +326,22 @@
   </footer>
 </div>
 
+<script src="team-data.js"></script>
+<script>
+(function () {
+  var grid = document.getElementById('team-grid');
+  grid.innerHTML = window.TEAM_DATA.map(function (m, i) {
+    var hue = i * 60 + 160;
+    var initials = m.name.split(' ').map(function (n) { return n[0]; }).slice(0, 2).join('');
+    return '<div style="background:#FFFFFF;border:1px solid rgba(0,0,0,0.1);border-radius:10px;padding:16px 18px;">'
+      + '<div style="width:38px;height:38px;border-radius:8px;background:hsl(' + hue + ',70%,92%);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:hsl(' + hue + ',60%,35%);margin-bottom:12px;">' + initials + '</div>'
+      + '<div style="font-weight:700;font-size:13px;color:#1A2236;margin-bottom:3px;">' + m.name + '</div>'
+      + '<div style="font-size:12px;color:#6B7FA3;margin-bottom:3px;">' + m.affil + '</div>'
+      + '<div style="font-family:\'Space Mono\',monospace;font-size:11px;color:#8896B0;margin-bottom:10px;">' + m.role + '</div>'
+      + '<a href="' + m.url + '" target="_blank" rel="noopener" style="font-family:\'Space Mono\',monospace;font-size:10px;color:#00C9A7;text-decoration:none;">' + m.orcid + '</a>'
+      + '</div>';
+  }).join('');
+})();
+</script>
 </body>
 </html>

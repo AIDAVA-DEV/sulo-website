@@ -7,42 +7,27 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      background: #080C1A;
-      color: #E4EAF5;
-      font-family: 'Space Grotesk', sans-serif;
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-    }
-    ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: #080C1A; }
-    ::-webkit-scrollbar-thumb { background: #1E2D4A; border-radius: 3px; }
-    textarea { font-family: inherit; }
-    button { font-family: inherit; }
-    pre { font-family: 'Space Mono', monospace; }
-
     /* Tweaks panel */
     #tweaks-panel {
       position: fixed;
       bottom: 24px; right: 24px;
       width: 260px;
-      background: rgba(10,15,30,0.97);
-      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(247,249,252,0.98);
+      border: 1px solid rgba(0,0,0,0.12);
       border-radius: 14px;
       padding: 20px;
       z-index: 9999;
       display: none;
       backdrop-filter: blur(20px);
-      box-shadow: 0 24px 64px rgba(0,0,0,0.6);
+      box-shadow: 0 24px 64px rgba(0,0,0,0.15);
     }
     #tweaks-panel.visible { display: block; }
     .tweak-label {
       font-family: 'Space Mono', monospace;
       font-size: 10px;
-      color: #3A4560;
+      color: #8896B0;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       margin-bottom: 8px;
@@ -61,15 +46,15 @@
       padding: 5px 12px;
       border-radius: 6px;
       cursor: pointer;
-      border: 1px solid rgba(255,255,255,0.1);
-      background: rgba(255,255,255,0.05);
-      color: #8A96B3;
+      border: 1px solid rgba(0,0,0,0.12);
+      background: rgba(0,0,0,0.04);
+      color: #6B7FA3;
       transition: all 0.15s;
     }
     .tweak-btn.active, .tweak-btn:hover {
-      color: #E4EAF5;
-      border-color: rgba(255,255,255,0.3);
-      background: rgba(255,255,255,0.1);
+      color: #1A2236;
+      border-color: rgba(0,0,0,0.25);
+      background: rgba(0,0,0,0.1);
     }
     .tweak-swatch {
       width: 28px; height: 28px;
@@ -83,7 +68,7 @@
       font-family: 'Space Grotesk', sans-serif;
       font-weight: 700;
       font-size: 13px;
-      color: #E4EAF5;
+      color: #1A2236;
       margin-bottom: 16px;
       display: flex;
       justify-content: space-between;
@@ -99,7 +84,7 @@
 <div id="tweaks-panel">
   <div class="tweak-title">
     Tweaks
-    <span id="tweaks-close" style="cursor:pointer;color:#3A4560;font-size:18px;line-height:1;">×</span>
+    <span id="tweaks-close" style="cursor:pointer;color:#8896B0;font-size:18px;line-height:1;">×</span>
   </div>
   <div class="tweak-label">Accent color</div>
   <div class="tweak-row" id="tweak-colors">
@@ -131,6 +116,7 @@
 <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
 <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
 
+<script src="team-data.js"></script>
 <script type="text/babel" src="sulo-sections.jsx"></script>
 <script type="text/babel" src="sulo-explorer.jsx"></script>
 
