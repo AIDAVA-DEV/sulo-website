@@ -111,6 +111,39 @@ SELECT ?patient ?dose WHERE {
 
 const TEAM = window.TEAM_DATA;
 
+// ---- TURTLE SYNTAX HIGHLIGHTER ----
+const highlightTurtle = (code) => {
+  const SULO_COLORS = {
+    Object: '#3B82F6', Process: '#F59E0B', Feature: '#10B981',
+    Role: '#34D399', Quantity: '#C4B5FD', Collection: '#8B5CF6',
+    InformationObject: '#06B6D4', TimeInstant: '#94A3B8', SpatialObject: '#60A5FA',
+    hasPart: '#3B82F6', isPartOf: '#3B82F6',
+    hasParticipant: '#F59E0B', isParticipantIn: '#F59E0B',
+    hasFeature: '#10B981', isFeatureOf: '#10B981',
+    atTime: '#94A3B8', refersTo: '#06B6D4', hasMember: '#8B5CF6',
+  };
+  // Groups: comment | sulo | owl | other-prefix | local-name | sparql-var | sparql-kw | 'a' kw | number
+  const TOKEN_RE = /(#[^\n]*)|(sulo:[A-Za-z]+)|(owl:[A-Za-z]+)|([A-Za-z]+:[A-Za-z0-9_]+)|(:[A-Za-z_][A-Za-z0-9_]*)|(\?[A-Za-z_]\w*)|(\b(?:SELECT|WHERE|FILTER|OPTIONAL|PREFIX|GRAPH)\b)|(\ba\b)|(\b\d+(?:\.\d+)?\b)/g;
+  const parts = [];
+  let last = 0, m;
+  while ((m = TOKEN_RE.exec(code)) !== null) {
+    if (m.index > last) parts.push(code.slice(last, m.index));
+    const [full, comment, sulo, owl, ext, local, sparqlVar, sparqlKw, aKw, num] = m;
+    if (comment)   parts.push(<span style={{color:'#94A3B8'}}>{full}</span>);
+    else if (sulo) parts.push(<span style={{color: SULO_COLORS[full.slice(5)] || '#00C9A7'}}>{full}</span>);
+    else if (owl)  parts.push(<span style={{color:'#8B5CF6'}}>{full}</span>);
+    else if (ext)  parts.push(<span style={{color:'#6B7FA3'}}>{full}</span>);
+    else if (local)     parts.push(<span style={{color:'#00C9A7'}}>{full}</span>);
+    else if (sparqlVar) parts.push(<span style={{color:'#06B6D4'}}>{full}</span>);
+    else if (sparqlKw)  parts.push(<span style={{color:'#8B5CF6', fontWeight:600}}>{full}</span>);
+    else if (aKw)  parts.push(<span style={{color:'#D97706', fontWeight:600}}>{full}</span>);
+    else if (num)  parts.push(<span style={{color:'#F59E0B'}}>{full}</span>);
+    last = m.index + full.length;
+  }
+  if (last < code.length) parts.push(code.slice(last));
+  return parts.map((p, i) => typeof p === 'string' ? p : React.cloneElement(p, {key: i}));
+};
+
 // ---- ANIMATED HERO CANVAS ----
 const HeroCanvas = () => {
   const canvasRef = React.useRef(null);
@@ -335,11 +368,12 @@ const Problem = () => {
               Same diagnosis, one shared pattern.
             </h3>
             <p style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: 15, color: '#6B7FA3', lineHeight: 1.7, margin: 0 }}>
-              SULO provides a minimal, formal "grammar of meaning" — simple enough to adopt correctly, rigorous enough for machines to reason over. Instead of inventing new relations, everyone reuses the same small vocabulary.
+              SULO provides a minimal, formal "grammar of meaning" — simple enough to adopt correctly, rigorous enough for machines to reason over. Instead of inventing new relations, everyone reuses the same small vocabulary, resulting in compatible knowledge graphs that can be queried and integrated without custom mappings. <br />
+              Consider the following example. A 
             </p>
           </div>
-          <div style={{ flex: '1 1 280px', background: 'rgba(0,0,0,0.3)', borderRadius: 10, padding: 20 }}>
-            <pre style={{ fontFamily: 'Space Mono, monospace', fontSize: 12, color: '#475569', margin: 0, lineHeight: 1.9 }}>
+          <div className="turtle-block" style={{ flex: '1 1 280px' }}>
+            <pre className="turtle-pre">
 <span style={{color:'#00C9A7'}}>:Diagnosis_event</span> a sulo:<span style={{color:'#F59E0B'}}>Process</span> ;{'\n'}{'  '}sulo:hasParticipant :<span style={{color:'#34D399'}}>InputRole</span> ;{'   '}<span style={{color:'#4A5568'}}># direct link to role</span>{'\n'}{'  '}sulo:hasParticipant :<span style={{color:'#6EE7B7'}}>OutputRole</span> .{'  '}<span style={{color:'#4A5568'}}># direct link to role</span>{'\n'}{'\n'}<span style={{color:'#4A5568'}}># PRO pattern — role bearers</span>{'\n'}<span style={{color:'#34D399'}}>:InputRole</span> a sulo:<span style={{color:'#34D399'}}>Role</span> .{'\n'}<span style={{color:'#3B82F6'}}>:Patient123</span> a sulo:<span style={{color:'#3B82F6'}}>Object</span> ;{'\n'}{'  '}sulo:hasFeature :<span style={{color:'#34D399'}}>InputRole</span> .{'\n'}{'\n'}<span style={{color:'#6EE7B7'}}>:OutputRole</span> a sulo:<span style={{color:'#6EE7B7'}}>Role</span> .{'\n'}<span style={{color:'#06B6D4'}}>:DiagnosisStatement</span> a sulo:<span style={{color:'#06B6D4'}}>InformationObject</span> ;{'\n'}{'  '}sulo:hasFeature :<span style={{color:'#6EE7B7'}}>OutputRole</span> ;{'\n'}{'  '}sulo:refersTo :<span style={{color:'#10B981'}}>DiabetesType2Condition</span> .{'\n'}{'\n'}<span style={{color:'#4A5568'}}># inferred via role chain:</span>{'\n'}<span style={{color:'#4A5568'}}># hasParticipant ∘ isFeatureOf⁻¹ → hasParticipant</span>{'\n'}<span style={{color:'#4A5568'}}># ∴ Diagnosis_event hasParticipant Patient123 ✓</span>
 </pre>
           </div>
@@ -396,7 +430,7 @@ const BuildingBlocks = () => {
         <h2 style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 800, fontSize: 'clamp(2rem,4vw,3rem)', color: '#1A2236', letterSpacing: '-0.03em', margin: '0 0 12px' }}>
           The SULO class tree.
         </h2>
-        <p style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: 17, color: '#6B7FA3', lineHeight: 1.7, maxWidth: 560, margin: '0 0 40px' }}>
+        <p style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: 17, color: '#000000', lineHeight: 1.7, maxWidth: 560, margin: '0 0 40px' }}>
           Indented rows show <em>subClassOf</em>. Click any class to see its definition, examples, and object property connections.
         </p>
 
@@ -525,12 +559,12 @@ const UseCases = () => {
                 </a>
               )}
             </div>
-            <div style={{ background: 'rgba(0,0,0,0.4)', border: '1px solid rgba(0,0,0,0.1)', borderRadius: 14, padding: '28px 32px' }}>
-              <div style={{ fontFamily: 'Space Mono, monospace', fontSize: 11, color: '#94A3B8', marginBottom: 14, display: 'flex', justifyContent: 'space-between' }}>
+            <div className="turtle-block" style={{ borderRadius: 14, padding: '28px 32px' }}>
+              <div className="turtle-block-header" style={{ marginBottom: 14 }}>
                 <span>turtle</span>
                 <span style={{ color: uc.color }}>SULO pattern</span>
               </div>
-              <pre style={{ fontFamily: 'Space Mono, monospace', fontSize: 12, color: '#6B7FA3', margin: 0, lineHeight: 1.9, overflowX: 'auto', whiteSpace: 'pre-wrap' }}>{uc.code}</pre>
+              <pre className="turtle-pre">{highlightTurtle(uc.code)}</pre>
             </div>
           </div>
         )}
@@ -760,9 +794,9 @@ const Download = () => {
             </a>
           ))}
         </div>
-        <div style={{ background: 'rgba(0,0,0,0.4)', border: '1px solid rgba(0,0,0,0.1)', borderRadius: 12, padding: '20px 24px', display: 'inline-block' }}>
-          <div style={{ fontFamily: 'Space Mono, monospace', fontSize: 11, color: '#94A3B8', marginBottom: 10 }}>CONTENT NEGOTIATION</div>
-          <pre style={{ fontFamily: 'Space Mono, monospace', fontSize: 12, color: '#6B7FA3', margin: 0, lineHeight: 2 }}>
+        <div className="turtle-block" style={{ borderRadius: 12, padding: '20px 24px', display: 'inline-block' }}>
+          <div className="turtle-block-header" style={{ marginBottom: 10 }}>CONTENT NEGOTIATION</div>
+          <pre className="turtle-pre" style={{ lineHeight: 2 }}>
             {`curl -L -H "Accept: text/turtle" https://w3id.org/sulo\ncurl -L -H "Accept: application/ld+json" https://w3id.org/sulo`}
           </pre>
         </div>

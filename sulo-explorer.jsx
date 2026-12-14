@@ -72,7 +72,7 @@ function midpoint(x1, y1, x2, y2, curve) {
 }
 
 const PostcardExplorer = () => {
-  const [selected, setSelected] = React.useState(null);
+  const [selected, setSelected] = React.useState('Process');
   const [hoverEdge, setHoverEdge] = React.useState(null);
   const [edgeDetail, setEdgeDetail] = React.useState(null);
 
@@ -188,14 +188,14 @@ const PostcardExplorer = () => {
 
               {/* Legend */}
               <g>
-                <text x={16} y={502} fontFamily="Space Mono, monospace" fontSize="9" fill="rgba(255,255,255,0.25)">— solid: domain/range connection</text>
-                <text x={240} y={502} fontFamily="Space Mono, monospace" fontSize="9" fill="rgba(255,255,255,0.25)">- - - dotted: subClassOf</text>
+                <text x={16} y={502} fontFamily="Space Mono, monospace" fontSize="9" fill="rgba(255,255,255,0.6)">— solid: domain/range connection</text>
+                <text x={240} y={502} fontFamily="Space Mono, monospace" fontSize="9" fill="rgba(255,255,255,0.6)">- - - dotted: subClassOf</text>
               </g>
             </svg>
           </div>
 
           {/* Detail panel */}
-          <div style={{ width: 240, minHeight: 200, background: 'rgba(10,15,30,0.9)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 14, padding: '24px 20px', transition: 'all 0.2s' }}>
+          <div style={{ width: 240, minHeight: 200, background: '#000000', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 14, padding: '24px 20px', transition: 'all 0.2s' }}>
             {selNode ? (
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 14 }}>
